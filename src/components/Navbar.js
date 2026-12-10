@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Phone, User, Calendar, ShieldCheck, MapPin, Wifi } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
@@ -99,12 +100,14 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand Logo Emblem */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0 whitespace-nowrap">
-            <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-red-600 via-red-700 to-black p-[1.5px] shadow-[0_0_18px_rgba(220,38,38,0.45)] group-hover:shadow-[0_0_24px_rgba(239,68,68,0.7)] transition-all shrink-0">
-              <div className="w-full h-full bg-[#09090C] rounded-[10px] flex items-center justify-center">
-                <span className="font-serif font-black text-xs sm:text-sm tracking-tighter text-white">
-                  DJ<span className="text-red-500">P</span>
-                </span>
-              </div>
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#09090C] border border-red-600/60 p-0.5 shadow-[0_0_18px_rgba(220,38,38,0.4)] group-hover:shadow-[0_0_24px_rgba(239,68,68,0.7)] transition-all shrink-0 overflow-hidden">
+              <Image
+                src="/djp-logo.png"
+                alt="Hotel DJ Palace Logo"
+                fill
+                className="object-contain p-0.5"
+                priority
+              />
             </div>
             <div className="shrink-0">
               <span className="text-base sm:text-lg font-serif font-black text-white tracking-wider group-hover:text-red-400 transition-colors block leading-tight whitespace-nowrap">

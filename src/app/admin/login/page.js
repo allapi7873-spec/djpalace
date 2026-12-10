@@ -55,12 +55,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-[#070709] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 pb-28">
       <div className="max-w-md w-full obsidian-card rounded-3xl p-8 shadow-obsidian space-y-6 text-white">
         <div className="text-center">
-          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-red-600 to-black p-[1.5px] shadow-[0_0_20px_rgba(220,38,38,0.45)]">
-            <div className="w-full h-full bg-[#09090C] rounded-[14px] flex items-center justify-center">
-              <span className="font-serif font-black text-lg text-white">
-                DJ<span className="text-red-500">P</span>
-              </span>
-            </div>
+          <div className="relative w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#09090C] border border-red-600/60 p-1 overflow-hidden shadow-[0_0_20px_rgba(220,38,38,0.45)]">
+            <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-950/60 border border-red-700/50 text-red-400 text-xs font-semibold mb-2">
             <ShieldCheck className="w-3.5 h-3.5" /> Staff & Management

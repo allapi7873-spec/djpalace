@@ -101,12 +101,8 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
 
         {/* Header with Logo */}
         <div className="text-center">
-          <div className="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-br from-red-600 to-black p-[1.5px] shadow-sm">
-            <div className="w-full h-full bg-[#09090C] rounded-[14px] flex items-center justify-center">
-              <span className="font-serif font-black text-sm text-white">
-                DJ<span className="text-red-500">P</span>
-              </span>
-            </div>
+          <div className="relative w-12 h-12 mx-auto mb-2 rounded-2xl bg-[#09090C] border border-red-600/60 p-1 overflow-hidden shadow-sm">
+            <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
           </div>
           <h2 className="text-xl sm:text-2xl font-serif font-black text-gray-900">
             {tab === 'login' ? 'Sign In to Reserve' : 'Create Free Guest Account'}

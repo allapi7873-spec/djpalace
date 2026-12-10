@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Phone, Mail, MapPin, ExternalLink, ShieldCheck, Star, Wifi } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
@@ -20,12 +21,13 @@ export default function Footer() {
           {/* Col 1: Hotel Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-black p-[1.5px] shadow-[0_0_20px_rgba(220,38,38,0.4)]">
-                <div className="w-full h-full bg-[#09090C] rounded-[10px] flex items-center justify-center">
-                  <span className="font-serif font-black text-base text-white">
-                    DJ<span className="text-red-500">P</span>
-                  </span>
-                </div>
+              <div className="relative w-13 h-13 w-12 h-12 rounded-xl bg-[#09090C] border border-red-600/60 p-0.5 shadow-[0_0_20px_rgba(220,38,38,0.35)] overflow-hidden shrink-0">
+                <Image
+                  src="/djp-logo.png"
+                  alt="Hotel DJ Palace Logo"
+                  fill
+                  className="object-contain p-0.5"
+                />
               </div>
               <div>
                 <h3 className="text-xl font-serif font-black text-white tracking-wider">

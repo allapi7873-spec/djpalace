@@ -40,10 +40,8 @@ export default function InvoiceModal({ booking, onClose }) {
           {/* Invoice Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-red-600 pb-6 gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-14 h-14 rounded-2xl bg-[#09090C] border-2 border-red-600 flex items-center justify-center shrink-0">
-                <span className="font-serif font-black text-lg text-white">
-                  DJ<span className="text-red-500">P</span>
-                </span>
+              <div className="relative w-14 h-14 rounded-2xl bg-[#09090C] border-2 border-red-600 p-1 overflow-hidden shrink-0">
+                <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
               </div>
               <div>
                 <h1 className="text-2xl font-serif font-black tracking-tight text-gray-900">

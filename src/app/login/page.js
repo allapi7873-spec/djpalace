@@ -54,12 +54,8 @@ function LoginForm() {
     <div className="max-w-md w-full obsidian-card rounded-3xl p-8 shadow-obsidian space-y-6 text-zinc-100">
       {/* Brand Header */}
       <div className="text-center">
-        <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-red-600 to-black p-[1.5px] shadow-[0_0_20px_rgba(220,38,38,0.4)]">
-          <div className="w-full h-full bg-[#09090C] rounded-[14px] flex items-center justify-center">
-            <span className="font-serif font-black text-lg text-white">
-              DJ<span className="text-red-500">P</span>
-            </span>
-          </div>
+        <div className="relative w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#09090C] border border-red-600/60 p-1 overflow-hidden shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+          <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
         </div>
         <h1 className="text-2xl font-serif font-black text-white">Guest Login</h1>
         <p className="text-xs text-zinc-400 mt-1">

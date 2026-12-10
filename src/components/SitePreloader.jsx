@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, Suspense } from 'react';
+import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Sparkles } from 'lucide-react';
 import { BRAND } from '@/lib/brand';
@@ -88,10 +89,15 @@ function PreloaderInternal() {
               <div className="absolute inset-2 rounded-full border border-rose-500/30 animate-pulse" />
 
               <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-red-600 to-rose-900 p-0.5 shadow-[0_0_35px_rgba(220,38,38,0.55)]">
-                <div className="w-full h-full bg-[#09090C] rounded-2xl flex items-center justify-center">
-                  <span className="font-serif font-black text-2xl sm:text-3xl tracking-tight text-white">
-                    DJ<span className="text-red-500">P</span>
-                  </span>
+                <div className="w-full h-full bg-[#09090C] rounded-2xl flex items-center justify-center p-1.5 overflow-hidden">
+                  <Image
+                    src="/djp-logo.png"
+                    alt="Hotel DJ Palace"
+                    width={64}
+                    height={64}
+                    className="object-contain"
+                    priority
+                  />
                 </div>
               </div>
             </div>

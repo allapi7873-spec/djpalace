@@ -60,26 +60,26 @@ export default async function HomePage() {
         <div className="absolute inset-0 z-0">
           <div className="block sm:hidden relative w-full h-full">
             <Image
-              src="/rooms/room-1.jpg"
-              alt="Hotel DJ Palace Puri Suite Room"
+              src="/hero-mobile.png"
+              alt="Hotel DJ Palace Puri - Mobile View"
               fill
-              className="object-cover object-center opacity-55"
+              className="object-cover object-center opacity-100"
               priority
               sizes="100vw"
             />
           </div>
           <div className="hidden sm:block relative w-full h-full">
             <Image
-              src="/rooms/room-1.jpg"
-              alt="Hotel DJ Palace Puri Luxury Rooms"
+              src="/hero-pc.png"
+              alt="Hotel DJ Palace Puri - Desktop & Tablet View"
               fill
-              className="object-cover object-center opacity-50"
+              className="object-cover object-center opacity-100"
               priority
               sizes="100vw"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/65 to-black/50" />
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-red-600/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/45 via-45% to-black/20" />
+          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
         </div>
 
         {/* Hero Foreground Content */}
