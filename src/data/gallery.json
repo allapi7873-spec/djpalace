@@ -1,0 +1,56 @@
+[
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4a",
+    "title": "Royal Suite Room - Hotel DJ Palace Puri",
+    "url": "/rooms/room-1.jpg",
+    "category": "Suite Rooms",
+    "altText": "Hotel DJ Palace Puri Odisha - Royal Suite Room Luxury Bedroom",
+    "caption": "Super King bed with attached private modern washroom",
+    "order": 1
+  },
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4b",
+    "title": "Super Deluxe Room - Hotel DJ Palace Puri",
+    "url": "/rooms/room-5.jpg",
+    "category": "Super Deluxe Rooms",
+    "altText": "Hotel DJ Palace Puri Odisha - Super Deluxe Room",
+    "caption": "AC Super Deluxe room with plush king bedding and geyser",
+    "order": 2
+  },
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4c",
+    "title": "Luxury Suite Lounge - Hotel DJ Palace Puri",
+    "url": "/rooms/room-3.jpg",
+    "category": "Suite Rooms",
+    "altText": "Hotel DJ Palace Puri Odisha - Luxury Suite Interior",
+    "caption": "Refined comfort near Light House Baliapanda Road, Puri",
+    "order": 3
+  },
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4d",
+    "title": "Grand Family Suite - Hotel DJ Palace Puri",
+    "url": "/rooms/room-9.jpg",
+    "category": "Family",
+    "altText": "Hotel DJ Palace Puri Odisha - Grand Family Suite",
+    "caption": "Spacious double beds ideal for family stays in Puri",
+    "order": 4
+  },
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4e",
+    "title": "Modern Attached Bathroom - Hotel DJ Palace Puri",
+    "url": "/rooms/room-6.jpg",
+    "category": "Washrooms",
+    "altText": "Hotel DJ Palace Puri Odisha - Sparkling Clean Modern Washroom with 24/7 Geyser",
+    "caption": "Equipped with 24/7 hot water geyser and fresh toiletries",
+    "order": 5
+  },
+  {
+    "_id": "6b019a5aa7ddea5a63c99b4f",
+    "title": "Executive Deluxe Room - Hotel DJ Palace Puri",
+    "url": "/rooms/room-12.jpg",
+    "category": "Deluxe Rooms",
+    "altText": "Hotel DJ Palace Puri Odisha - Executive Deluxe Room",
+    "caption": "Comfortable Deluxe room with 24x7 Free WiFi",
+    "order": 6
+  }
+]
