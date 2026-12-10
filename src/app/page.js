@@ -289,7 +289,7 @@ export default async function HomePage() {
               >
                 <div className="relative h-64 overflow-hidden bg-gray-100">
                   <Image
-                    src={room.images?.[0] || '/rooms/room-1.jpg'}
+                    src={room.images?.[0] || '/hero-pc.png'}
                     alt={`${room.name} - Hotel DJ Palace Puri`}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

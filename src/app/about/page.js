@@ -28,7 +28,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative h-96 sm:h-[480px] rounded-3xl overflow-hidden shadow-2xl border-2 border-red-200 bg-gray-100 group">
             <Image
-              src="/rooms/room-1.jpg"
+              src="/hero-pc.png"
               alt="Hotel DJ Palace Puri Luxury Suite"
               fill
               className="object-cover object-center group-hover:scale-105 transition-transform duration-700"

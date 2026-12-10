@@ -42,7 +42,7 @@ export const metadata = {
     siteName: BRAND.name,
     images: [
       {
-        url: '/rooms/room-1.jpg',
+        url: '/hero-pc.png',
         width: 1200,
         height: 630,
         alt: 'Hotel DJ Palace Puri Luxury Rooms & Suites',
@@ -55,7 +55,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Hotel DJ Palace | Puri - 752001',
     description: 'Suite Rooms, Deluxe Rooms, Super Deluxe Rooms & 24x7 Free WiFi in Puri.',
-    images: ['/rooms/room-1.jpg'],
+    images: ['/hero-pc.png'],
   },
   robots: {
     index: true,
@@ -68,7 +68,7 @@ export default function RootLayout({ children }) {
     '@context': 'https://schema.org',
     '@type': 'Hotel',
     name: BRAND.name,
-    image: `${BRAND.siteUrl}/rooms/room-1.jpg`,
+    image: `${BRAND.siteUrl}/hero-pc.png`,
     '@id': BRAND.siteUrl,
     url: BRAND.siteUrl,
     telephone: '+917008048190',

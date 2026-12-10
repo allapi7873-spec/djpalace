@@ -290,7 +290,7 @@ export default function CheckoutPage() {
               <p className="text-[10px] sm:text-xs text-slate-500 flex items-center gap-1">
                 <span>Direct UPI Verification</span>
                 <span>•</span>
-                <span className="text-red-700 font-semibold">100m to Jagannath Mandir, Puri</span>
+                <span className="text-red-700 font-semibold">Light House Baliapanda Road, Puri</span>
               </p>
             </div>
           </div>

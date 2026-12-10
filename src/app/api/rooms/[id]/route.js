@@ -43,7 +43,7 @@ export async function PUT(req, { params }) {
       '24/7 Hot Water Geyser',
       'Private Attached Bathroom',
       '24/7 Electricity Backup',
-      'Rooftop Live Jagannath Temple View',
+      'Near Light House & Puri Beach',
       'Dedicated 24/7 Room Service',
       ...(acValue ? ['Air Conditioned (AC)'] : ['Ceiling Fan Cooling (Non-AC)']),
       ...(tvValue ? ['Smart LED TV'] : []),
@@ -69,7 +69,7 @@ export async function PUT(req, { params }) {
         : {}),
       description:
         body.description ||
-        `${body.name || 'Luxury Room'} at RS Home Stay, just 100 meters walk from Shree Jagannath Temple, Puri. Features ${
+        `${body.name || 'Luxury Room'} at Hotel DJ Palace, at Light House Baliapanda Road, Near Kriyayogo Asram, Puri - 752001. Features ${
           acValue ? 'cooling Air Conditioning' : 'cooling ceiling fan ventilation'
         }, private attached bathroom with 24/7 hot water geyser, free high-speed Wi-Fi, and live temple rooftop view.`,
     };

@@ -195,7 +195,7 @@ export default function AdminDashboardPage() {
     'Air Conditioning (AC)',
     '24/7 Hot Water Geyser',
     'Smart LED TV',
-    'Rooftop Live Jagannath Temple View',
+    'Near Light House & Puri Beach',
     'Super King Bed',
     'Dedicated Room Service',
     'Power Backup 24/7',
@@ -441,7 +441,7 @@ export default function AdminDashboardPage() {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 image: dataUrl,
-                folder: 'rshomestay/rooms',
+                folder: 'djpalace/rooms',
                 title: roomFormData.name || 'Hotel DJ Palace Room',
               }),
             });
@@ -535,7 +535,7 @@ export default function AdminDashboardPage() {
           title: prev.title || defaultTitle,
           altText:
             prev.altText ||
-            `${prev.title || defaultTitle} - Hotel DJ Palace Puri Odisha near Jagannath Temple`,
+            `${prev.title || defaultTitle} - Hotel DJ Palace Puri Odisha Light House Baliapanda Road Puri`,
         }));
       };
     };
@@ -561,7 +561,7 @@ export default function AdminDashboardPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           image: galleryFormData.imageData,
-          folder: 'rshomestay/gallery',
+          folder: 'djpalace/gallery',
           title: galleryFormData.title,
         }),
       });
@@ -581,7 +581,7 @@ export default function AdminDashboardPage() {
           category: galleryFormData.category,
           altText:
             galleryFormData.altText.trim() ||
-            `${galleryFormData.title.trim()} - Hotel DJ Palace Puri Odisha near Jagannath Temple`,
+            `${galleryFormData.title.trim()} - Hotel DJ Palace Puri Odisha Light House Baliapanda Road Puri`,
           caption: galleryFormData.caption.trim(),
         }),
       });
@@ -806,7 +806,7 @@ export default function AdminDashboardPage() {
         '24/7 Hot Water Geyser',
         'Private Attached Bathroom',
         '24/7 Electricity Backup',
-        'Rooftop Live Jagannath Temple View',
+        'Near Light House & Puri Beach',
         'Dedicated 24/7 Room Service',
         ...(acValue ? ['Air Conditioned (AC)'] : ['Ceiling Fan Cooling (Non-AC)']),
         ...(tvValue ? ['Smart LED TV'] : []),
@@ -814,7 +814,7 @@ export default function AdminDashboardPage() {
 
       const autoDescription =
         roomFormData.description?.trim() ||
-        `${roomFormData.name.trim()} at Hotel DJ Palace, just 100 meters walk from Shree Jagannath Temple, Puri. Features ${
+        `${roomFormData.name.trim()} at Hotel DJ Palace, Light House Baliapanda Road, Near Kriyayogo Asram, Puri - 752001. Features ${
           acValue ? 'cooling Air Conditioning' : 'cooling ceiling fan ventilation'
         }, private attached bathroom with 24/7 hot water geyser, free high-speed Wi-Fi, and live temple rooftop view.`;
 
@@ -839,7 +839,7 @@ export default function AdminDashboardPage() {
         images:
           roomFormData.images.length > 0
             ? roomFormData.images
-            : ['/rooms/room-1.jpg'],
+            : ['/hero-pc.png'],
       };
 
       const res = await adminFetch(endpoint, {
@@ -1131,10 +1131,10 @@ export default function AdminDashboardPage() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-white">
         <div className="relative w-16 h-16 mb-4">
-          <div className="absolute inset-0 rounded-full border-4 border-amber-500/30 animate-ping"></div>
-          <div className="w-16 h-16 rounded-full border-4 border-amber-500 border-t-transparent animate-spin"></div>
+          <div className="absolute inset-0 rounded-full border-4 border-red-500/30 animate-ping"></div>
+          <div className="w-16 h-16 rounded-full border-4 border-red-500 border-t-transparent animate-spin"></div>
         </div>
-        <p className="text-sm font-semibold tracking-wide text-amber-300">
+        <p className="text-sm font-semibold tracking-wide text-red-300">
           Loading Hotel DJ Palace Admin Portal...
         </p>
       </div>
@@ -1163,8 +1163,8 @@ export default function AdminDashboardPage() {
           {/* Brand Header */}
           <div className="p-6 border-b border-slate-800 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="relative w-11 h-11 rounded-xl bg-white p-1 border-2 border-amber-400 overflow-hidden shadow-md">
-                <Image src="/logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
+              <div className="relative w-11 h-11 rounded-xl bg-white p-1 border-2 border-red-400 overflow-hidden shadow-md">
+                <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
               </div>
               <div>
                 <h1 className="font-serif font-black text-lg tracking-wide text-white leading-tight">
@@ -1172,7 +1172,7 @@ export default function AdminDashboardPage() {
                 </h1>
                 <div className="flex items-center gap-1.5 mt-0.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-red-400 uppercase tracking-wider">
                     Executive Portal
                   </span>
                 </div>
@@ -1201,7 +1201,7 @@ export default function AdminDashboardPage() {
               }}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                 activeSection === 'overview'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-black'
+                  ? 'bg-red-500 text-slate-950 shadow-lg shadow-red-500/20 font-black'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
               }`}
             >
@@ -1219,7 +1219,7 @@ export default function AdminDashboardPage() {
               }}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                 activeSection === 'bookings'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-black'
+                  ? 'bg-red-500 text-slate-950 shadow-lg shadow-red-500/20 font-black'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
               }`}
             >
@@ -1242,7 +1242,7 @@ export default function AdminDashboardPage() {
               }}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                 activeSection === 'rooms'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-black'
+                  ? 'bg-red-500 text-slate-950 shadow-lg shadow-red-500/20 font-black'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
               }`}
             >
@@ -1263,7 +1263,7 @@ export default function AdminDashboardPage() {
               }}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                 activeSection === 'gallery'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-black'
+                  ? 'bg-red-500 text-slate-950 shadow-lg shadow-red-500/20 font-black'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
               }`}
             >
@@ -1271,7 +1271,7 @@ export default function AdminDashboardPage() {
                 <ImageIcon className="w-5 h-5" />
                 <span>Gallery & Media</span>
               </div>
-              <span className="bg-slate-800 text-amber-300 text-xs px-2 py-0.5 rounded-lg border border-slate-700 font-bold">
+              <span className="bg-slate-800 text-red-300 text-xs px-2 py-0.5 rounded-lg border border-slate-700 font-bold">
                 {galleryPhotos.length}
               </span>
             </button>
@@ -1284,7 +1284,7 @@ export default function AdminDashboardPage() {
               }}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold transition-all ${
                 activeSection === 'settings'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20 font-black'
+                  ? 'bg-red-500 text-slate-950 shadow-lg shadow-red-500/20 font-black'
                   : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
               }`}
             >
@@ -1301,9 +1301,9 @@ export default function AdminDashboardPage() {
           {!isStandalone && (
             <button
               onClick={handleInstallApp}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-yellow-500/20 hover:from-amber-500/30 hover:to-yellow-500/30 text-amber-300 text-xs font-bold transition-colors border border-amber-500/40 cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-500/20 to-red-500/20 hover:from-red-500/30 hover:to-red-500/30 text-red-300 text-xs font-bold transition-colors border border-red-500/40 cursor-pointer"
             >
-              <Smartphone className="w-4 h-4 text-amber-400" />
+              <Smartphone className="w-4 h-4 text-red-400" />
               <span>Install Mobile App</span>
             </button>
           )}
@@ -1311,7 +1311,7 @@ export default function AdminDashboardPage() {
           <Link
             href="/"
             target="_blank"
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-amber-200 text-xs font-bold transition-colors border border-slate-700"
+            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-red-300 hover:text-red-200 text-xs font-bold transition-colors border border-slate-700"
           >
             <Eye className="w-4 h-4" />
             <span>Open Live Website</span>
@@ -1352,11 +1352,11 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Mobile App Icon + Title */}
             <div className="flex lg:hidden items-center gap-2">
-              <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-amber-300 shadow-2xs shrink-0">
-                <Image src="/logo.png" alt="RS" fill className="object-contain" priority />
+              <div className="relative w-7 h-7 rounded-lg overflow-hidden border border-red-300 shadow-2xs shrink-0">
+                <Image src="/djp-logo.png" alt="RS" fill className="object-contain" priority />
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="font-serif font-black text-sm text-slate-900 tracking-tight">RS Admin</span>
+                <span className="font-serif font-black text-sm text-slate-900 tracking-tight">DJP Admin</span>
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" title="Live Online"></span>
               </div>
             </div>
@@ -1383,8 +1383,8 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={handleInstallApp}
-                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-[11px] sm:text-xs font-black flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
-                title="Install RS Admin App on Android"
+                className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-gradient-to-r from-red-500 to-red-500 hover:from-red-400 hover:to-red-400 text-slate-950 text-[11px] sm:text-xs font-black flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
+                title="Install DJP Admin App on Android"
               >
                 <Smartphone className="w-3.5 h-3.5 text-slate-950" />
                 <span className="hidden xs:inline">Install</span>
@@ -1398,14 +1398,14 @@ export default function AdminDashboardPage() {
               className="p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
               title="Refresh live data"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-amber-600' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-red-600' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
             {activeSection === 'rooms' && (
               <button
                 onClick={openAddRoomModal}
-                className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-sm transition-colors cursor-pointer"
+                className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-sm transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span className="hidden sm:inline">+ Add Room</span>
@@ -1416,7 +1416,7 @@ export default function AdminDashboardPage() {
             {activeSection === 'gallery' && (
               <button
                 onClick={openAddGalleryModal}
-                className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-sm transition-colors cursor-pointer"
+                className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-sm transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span className="hidden sm:inline">+ Add Photo</span>
@@ -1444,15 +1444,15 @@ export default function AdminDashboardPage() {
         <div className="p-4 sm:p-8 flex-1 space-y-8 max-w-7xl w-full mx-auto">
           {/* PWA / Android Mobile App Install Banner */}
           {!isStandalone && (
-            <div className="bg-gradient-to-r from-slate-900 via-amber-950/70 to-slate-900 rounded-2xl p-4 sm:p-5 border border-amber-500/40 shadow-lg text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-gradient-to-r from-slate-900 via-red-950/70 to-slate-900 rounded-2xl p-4 sm:p-5 border border-red-500/40 shadow-lg text-white flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center text-slate-950 font-black shrink-0 shadow-md">
+                <div className="w-11 h-11 rounded-xl bg-red-500 flex items-center justify-center text-slate-950 font-black shrink-0 shadow-md">
                   <Smartphone className="w-6 h-6 text-slate-950" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm sm:text-base text-amber-200 flex items-center gap-2">
-                    <span>Install RS Admin App on Android / PC</span>
-                    <span className="bg-amber-500/20 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full border border-amber-400/30 uppercase">
+                  <h3 className="font-bold text-sm sm:text-base text-red-200 flex items-center gap-2">
+                    <span>Install DJP Admin App on Android / PC</span>
+                    <span className="bg-red-500/20 text-red-300 text-[10px] font-black px-2 py-0.5 rounded-full border border-red-400/30 uppercase">
                       Official App
                     </span>
                   </h3>
@@ -1466,7 +1466,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="button"
                   onClick={handleInstallApp}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer shrink-0"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-red-500 hover:from-red-400 hover:to-red-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer shrink-0"
                 >
                   <Download className="w-4 h-4 text-slate-950" />
                   <span>Install App Now</span>
@@ -1490,7 +1490,7 @@ export default function AdminDashboardPage() {
                   }}
                   className={`cursor-pointer rounded-2xl p-3.5 sm:p-6 border transition-all shadow-xs hover:shadow-lg active:scale-98 ${
                     pendingCount > 0
-                      ? 'bg-amber-50/90 border-amber-300 ring-2 ring-amber-400/50'
+                      ? 'bg-red-50/90 border-red-300 ring-2 ring-red-400/50'
                       : 'bg-white border-slate-200'
                   }`}
                 >
@@ -1500,7 +1500,7 @@ export default function AdminDashboardPage() {
                     </span>
                     <div
                       className={`w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 ${
-                        pendingCount > 0 ? 'bg-amber-500 text-slate-950 animate-bounce' : 'bg-slate-100 text-slate-600'
+                        pendingCount > 0 ? 'bg-red-500 text-slate-950 animate-bounce' : 'bg-slate-100 text-slate-600'
                       }`}
                     >
                       <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1510,7 +1510,7 @@ export default function AdminDashboardPage() {
                     <span className="text-2xl sm:text-3xl font-black text-slate-900">{pendingCount}</span>
                     <span className="text-[10px] sm:text-xs text-slate-500 line-clamp-1">to verify</span>
                   </div>
-                  <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs font-semibold text-amber-700 line-clamp-1">
+                  <p className="mt-1.5 sm:mt-2 text-[10px] sm:text-xs font-semibold text-red-700 line-clamp-1">
                     {pendingCount > 0 ? '⚠️ Action needed' : 'All clear'}
                   </p>
                 </div>
@@ -1546,7 +1546,7 @@ export default function AdminDashboardPage() {
                     <span className="text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-wider line-clamp-1">
                       UPI Revenue
                     </span>
-                    <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-red-100 text-red-700 flex items-center justify-center shrink-0">
                       <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
@@ -1584,7 +1584,7 @@ export default function AdminDashboardPage() {
               {/* Quick Actions Bar */}
               <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 sm:gap-6">
                 <div>
-                  <span className="text-[10px] sm:text-xs font-bold text-amber-400 uppercase tracking-widest bg-amber-400/10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-amber-400/20">
+                  <span className="text-[10px] sm:text-xs font-bold text-red-400 uppercase tracking-widest bg-red-400/10 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-red-400/20">
                     Quick Control Hub
                   </span>
                   <h2 className="text-xl sm:text-2xl font-serif font-black mt-2 text-white">
@@ -1598,7 +1598,7 @@ export default function AdminDashboardPage() {
                 <div className="flex items-center gap-2.5 w-full md:w-auto">
                   <button
                     onClick={openAddRoomModal}
-                    className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg transition-all active:scale-95 cursor-pointer"
+                    className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-red-500 hover:bg-red-400 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg transition-all active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>+ Add Room</span>
@@ -1608,7 +1608,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setActiveSection('bookings')}
                     className="flex-1 sm:flex-none px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 border border-slate-700 transition-all active:scale-95 cursor-pointer"
                   >
-                    <Calendar className="w-4 h-4 text-amber-400" />
+                    <Calendar className="w-4 h-4 text-red-400" />
                     <span>All Bookings</span>
                   </button>
                 </div>
@@ -1622,12 +1622,12 @@ export default function AdminDashboardPage() {
                       Recent Live Bookings
                     </h3>
                     <p className="text-[11px] sm:text-xs text-slate-500">
-                      Showing latest customer reservations submitted on rshomestay.in
+                      Showing latest customer reservations submitted on djpalace.vercel.app
                     </p>
                   </div>
                   <button
                     onClick={() => setActiveSection('bookings')}
-                    className="text-xs font-bold text-amber-600 hover:text-amber-700 flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-red-600 hover:text-red-700 flex items-center gap-1 cursor-pointer"
                   >
                     <span>View All</span>
                     <ChevronRight className="w-3.5 h-3.5" />
@@ -1646,7 +1646,7 @@ export default function AdminDashboardPage() {
                     <Link
                       href="/rooms"
                       target="_blank"
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 hover:underline"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-red-600 hover:underline"
                     >
                       <span>Explore Rooms on Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -1669,7 +1669,7 @@ export default function AdminDashboardPage() {
                                 b.status === 'confirmed'
                                   ? 'bg-emerald-100 text-emerald-800'
                                   : b.status === 'pending'
-                                  ? 'bg-amber-100 text-amber-800 animate-pulse'
+                                  ? 'bg-red-100 text-red-800 animate-pulse'
                                   : 'bg-red-100 text-red-800'
                               }`}
                             >
@@ -1677,7 +1677,7 @@ export default function AdminDashboardPage() {
                             </span>
                           </div>
                           <p className="font-bold text-slate-900 text-sm sm:text-base">
-                            {b.customerName} • <span className="text-amber-800 font-medium">{b.roomName}</span>
+                            {b.customerName} • <span className="text-red-800 font-medium">{b.roomName}</span>
                           </p>
                           <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                             Check-in: {formatISTDate(b.checkInDate)} | Paid: ₹{b.amountPaid} | Phone: {b.customerPhone}
@@ -1736,8 +1736,8 @@ export default function AdminDashboardPage() {
                     onClick={() => setBookingFilter('pending')}
                     className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer active:scale-95 ${
                       bookingFilter === 'pending'
-                        ? 'bg-amber-500 text-slate-950 font-black shadow-xs'
-                        : 'text-amber-800 hover:bg-amber-50'
+                        ? 'bg-red-500 text-slate-950 font-black shadow-xs'
+                        : 'text-red-800 hover:bg-red-50'
                     }`}
                   >
                     <span>Pending UPI</span>
@@ -1780,7 +1780,7 @@ export default function AdminDashboardPage() {
                   placeholder="Search by Guest Name, Phone, Booking ID, or UPI UTR..."
                   value={bookingSearch}
                   onChange={(e) => setBookingSearch(e.target.value)}
-                  className="w-full bg-white border border-slate-200 rounded-xl sm:rounded-2xl pl-10 sm:pl-12 pr-12 py-2.5 sm:py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-xs"
+                  className="w-full bg-white border border-slate-200 rounded-xl sm:rounded-2xl pl-10 sm:pl-12 pr-12 py-2.5 sm:py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500 shadow-xs"
                 />
                 {bookingSearch && (
                   <button
@@ -1819,7 +1819,7 @@ export default function AdminDashboardPage() {
                         {/* Compact Header Bar */}
                         <div className="bg-slate-900 text-white px-3 py-2 flex items-center justify-between">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-xs font-black text-amber-400">
+                            <span className="font-mono text-xs font-black text-red-400">
                               #{b.bookingId}
                             </span>
                             <button
@@ -1840,7 +1840,7 @@ export default function AdminDashboardPage() {
                               b.status === 'confirmed'
                                 ? 'bg-emerald-500 text-slate-950'
                                 : b.status === 'pending'
-                                ? 'bg-amber-400 text-slate-950 animate-pulse'
+                                ? 'bg-red-400 text-slate-950 animate-pulse'
                                 : 'bg-red-500 text-white'
                             }`}
                           >
@@ -1856,7 +1856,7 @@ export default function AdminDashboardPage() {
                           {/* Row 1: Guest Name + Room Pill */}
                           <div className="flex items-center justify-between gap-2">
                             <h4 className="font-bold text-slate-900 text-sm truncate">{b.customerName}</h4>
-                            <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 shrink-0 truncate max-w-[140px]">
+                            <span className="text-[10px] font-bold text-red-800 bg-red-50 px-2 py-0.5 rounded-md border border-red-200 shrink-0 truncate max-w-[140px]">
                               {b.roomName}
                             </span>
                           </div>
@@ -1872,7 +1872,7 @@ export default function AdminDashboardPage() {
                                 href={`tel:${b.customerPhone}`}
                                 className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold flex items-center gap-1 active:scale-95"
                               >
-                                <Phone className="w-3 h-3 text-amber-600" />
+                                <Phone className="w-3 h-3 text-red-600" />
                                 <span>Call</span>
                               </a>
                               <a
@@ -1890,10 +1890,10 @@ export default function AdminDashboardPage() {
                           </div>
 
                           {/* Row 3: Compact Combined Financials & UTR Strip */}
-                          <div className="bg-slate-950 text-white rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-amber-400/50">
+                          <div className="bg-slate-950 text-white rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 border border-red-400/50">
                             <div className="text-[11px] leading-tight">
                               <span className="text-slate-400 text-[10px]">Paid: </span>
-                              <span className="text-amber-300 font-black">₹{b.amountPaid}</span>
+                              <span className="text-red-300 font-black">₹{b.amountPaid}</span>
                               {b.balanceDue > 0 && (
                                 <span className="ml-2 text-slate-400 text-[10px]">
                                   Due: <strong className="text-red-400 font-bold">₹{b.balanceDue}</strong>
@@ -1903,13 +1903,13 @@ export default function AdminDashboardPage() {
 
                             <div className="flex items-center gap-1.5 shrink-0">
                               <div className="text-right">
-                                <span className="font-mono text-[11px] font-black text-amber-200">
+                                <span className="font-mono text-[11px] font-black text-red-200">
                                   UTR: {b.upiTransactionId || 'N/A'}
                                 </span>
                               </div>
                               <button
                                 onClick={() => handleCopy(b.upiTransactionId || '')}
-                                className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold border border-slate-700 active:scale-90"
+                                className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-red-300 text-[10px] font-bold border border-slate-700 active:scale-90"
                               >
                                 {copiedText === b.upiTransactionId ? '✓' : 'Copy'}
                               </button>
@@ -1959,7 +1959,7 @@ export default function AdminDashboardPage() {
                         {/* Top Bar of Booking Card */}
                         <div className="bg-slate-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
-                            <span className="font-mono text-sm font-black text-amber-400 tracking-wider">
+                            <span className="font-mono text-sm font-black text-red-400 tracking-wider">
                               #{b.bookingId}
                             </span>
                             <button
@@ -1981,7 +1981,7 @@ export default function AdminDashboardPage() {
                                 b.status === 'confirmed'
                                   ? 'bg-emerald-500 text-slate-950'
                                   : b.status === 'pending'
-                                  ? 'bg-amber-400 text-slate-950 animate-pulse'
+                                  ? 'bg-red-400 text-slate-950 animate-pulse'
                                   : 'bg-red-500 text-white'
                               }`}
                             >
@@ -2013,14 +2013,14 @@ export default function AdminDashboardPage() {
                               </span>
                               <h4 className="text-lg font-bold text-slate-900">{b.customerName}</h4>
                               <p className="text-xs text-slate-600 flex items-center gap-1.5">
-                                <Phone className="w-3.5 h-3.5 text-amber-600" />
+                                <Phone className="w-3.5 h-3.5 text-red-600" />
                                 <a href={`tel:${b.customerPhone}`} className="hover:underline font-mono">
                                   {b.customerPhone}
                                 </a>
                               </p>
                               {b.customerEmail && (
                                 <p className="text-xs text-slate-600 flex items-center gap-1.5">
-                                  <Mail className="w-3.5 h-3.5 text-amber-600" />
+                                  <Mail className="w-3.5 h-3.5 text-red-600" />
                                   <span>{b.customerEmail}</span>
                                 </p>
                               )}
@@ -2053,7 +2053,7 @@ export default function AdminDashboardPage() {
                               <span className="text-[11px] font-extrabold uppercase tracking-widest text-slate-400">
                                 Room &amp; Stay Duration
                               </span>
-                              <h4 className="text-lg font-serif font-bold text-slate-900 text-amber-800">
+                              <h4 className="text-lg font-serif font-bold text-slate-900 text-red-800">
                                 {b.roomName}
                               </h4>
                               <div className="text-xs text-slate-600 space-y-1">
@@ -2092,10 +2092,10 @@ export default function AdminDashboardPage() {
                                   <span className="font-bold text-slate-900">₹{b.totalAmount}</span>
                                 </div>
                                 <div className="flex justify-between">
-                                  <span className="font-bold text-amber-800">
+                                  <span className="font-bold text-red-800">
                                     {b.paymentType === 'advance' ? 'UPI Advance Token Paid:' : 'Full Payment Paid:'}
                                   </span>
-                                  <span className="font-black text-amber-800">₹{b.amountPaid}</span>
+                                  <span className="font-black text-red-800">₹{b.amountPaid}</span>
                                 </div>
                                 {b.balanceDue > 0 && (
                                   <div className="flex justify-between pt-1 border-t border-slate-200 text-slate-800 font-semibold">
@@ -2108,11 +2108,11 @@ export default function AdminDashboardPage() {
                           </div>
 
                           {/* HIGH CONTRAST UPI UTR BOX */}
-                          <div className="bg-slate-950 rounded-2xl p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-2 border-amber-400/80 shadow-md">
+                          <div className="bg-slate-950 rounded-2xl p-4 sm:p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-2 border-red-400/80 shadow-md">
                             <div className="space-y-1">
                               <div className="flex items-center gap-2">
-                                <ShieldCheck className="w-4 h-4 text-amber-400" />
-                                <span className="text-xs font-bold text-amber-300 uppercase tracking-widest">
+                                <ShieldCheck className="w-4 h-4 text-red-400" />
+                                <span className="text-xs font-bold text-red-300 uppercase tracking-widest">
                                   Customer&apos;s UPI Transaction ID / UTR
                                 </span>
                               </div>
@@ -2127,7 +2127,7 @@ export default function AdminDashboardPage() {
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={() => handleCopy(b.upiTransactionId || '')}
-                                className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white text-xs font-black flex items-center gap-2 border border-slate-700 transition-colors"
+                                className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-red-300 hover:text-white text-xs font-black flex items-center gap-2 border border-slate-700 transition-colors"
                               >
                                 {copiedText === b.upiTransactionId ? (
                                   <>
@@ -2207,7 +2207,7 @@ export default function AdminDashboardPage() {
 
                 <button
                   onClick={openAddRoomModal}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 text-xs font-black flex items-center justify-center gap-2 shadow-md transition-all active:scale-95 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>+ Add New Room</span>
@@ -2216,8 +2216,8 @@ export default function AdminDashboardPage() {
 
               {/* Rooms Grid */}
               {rooms.length === 0 ? (
-                <div className="bg-white rounded-3xl border-2 border-dashed border-amber-300 p-8 sm:p-14 text-center space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-3xl">
+                <div className="bg-white rounded-3xl border-2 border-dashed border-red-300 p-8 sm:p-14 text-center space-y-4">
+                  <div className="w-16 h-16 rounded-full bg-red-100 text-red-700 flex items-center justify-center mx-auto text-3xl">
                     🏨
                   </div>
                   <div className="max-w-md mx-auto space-y-1">
@@ -2231,7 +2231,7 @@ export default function AdminDashboardPage() {
                   <button
                     type="button"
                     onClick={openAddRoomModal}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-slate-950 font-black text-xs sm:text-sm shadow-md active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-red-500 to-red-500 hover:from-red-600 hover:to-red-600 text-slate-950 font-black text-xs sm:text-sm shadow-md active:scale-95 transition-all cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>+ Add Your First Real Room</span>
@@ -2251,7 +2251,7 @@ export default function AdminDashboardPage() {
                           src={
                             room.images && room.images.length > 0
                               ? room.images[0]
-                              : '/rooms/room-1.jpg'
+                              : '/hero-pc.png'
                           }
                           alt={room.name}
                           fill
@@ -2260,14 +2260,14 @@ export default function AdminDashboardPage() {
                         <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
                           <span
                             className={`text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-full shadow-md flex items-center gap-1 ${
-                              room.isAC !== false ? 'bg-blue-600 text-white' : 'bg-amber-600 text-white'
+                              room.isAC !== false ? 'bg-blue-600 text-white' : 'bg-red-600 text-white'
                             }`}
                           >
                             {room.isAC !== false ? '❄️ AC Room' : '🌀 Non-AC Room'}
                           </span>
                         </div>
                         <div className="absolute top-3 right-3 sm:top-4 sm:right-4 bg-white/95 text-slate-900 text-[10px] sm:text-xs font-black px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full shadow-md flex items-center gap-1">
-                          <ImageIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-600" />
+                          <ImageIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-red-600" />
                           <span>{room.images?.length || 1} Photo(s)</span>
                         </div>
                       </div>
@@ -2278,8 +2278,8 @@ export default function AdminDashboardPage() {
                           <div className="flex items-center justify-between gap-2">
                             <h3 className="font-serif font-bold text-lg sm:text-xl text-slate-900">{room.name}</h3>
                             {room.isFeatured && (
-                              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
-                                <Sparkles className="w-3 h-3 text-amber-600" /> Featured
+                              <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-red-100 text-red-800 px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0">
+                                <Sparkles className="w-3 h-3 text-red-600" /> Featured
                               </span>
                             )}
                           </div>
@@ -2294,7 +2294,7 @@ export default function AdminDashboardPage() {
                             className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg font-bold text-[11px] sm:text-xs flex items-center gap-1 ${
                               room.isAC !== false
                                 ? 'bg-blue-100 text-blue-800 border border-blue-200'
-                                : 'bg-amber-100 text-amber-900 border border-amber-200'
+                                : 'bg-red-100 text-red-900 border border-red-200'
                             }`}
                           >
                             {room.isAC !== false ? '❄️ AC' : '🌀 Non-AC'}
@@ -2324,12 +2324,12 @@ export default function AdminDashboardPage() {
                           const customCount = Object.keys(room.datePrices || {}).length;
                           return (
                             <div className="space-y-2">
-                              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-amber-50/70 border border-amber-200/80 flex items-center justify-between">
+                              <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-red-50/70 border border-red-200/80 flex items-center justify-between">
                                 <div>
                                   <span className="text-[9px] sm:text-[10px] uppercase font-bold text-slate-500 flex items-center gap-1">
                                     <span>{todayPrice.isCustomPrice ? `Today IST Rate (${istToday})` : 'Base Full Price'}</span>
                                     {todayPrice.isCustomPrice && (
-                                      <span className="bg-amber-600 text-white px-1.5 py-0.2 rounded text-[8px] font-black">LIVE</span>
+                                      <span className="bg-red-600 text-white px-1.5 py-0.2 rounded text-[8px] font-black">LIVE</span>
                                     )}
                                   </span>
                                   <div className="flex items-baseline gap-1.5">
@@ -2342,15 +2342,15 @@ export default function AdminDashboardPage() {
                                   </div>
                                 </div>
                                 <div className="text-right">
-                                  <span className="text-[9px] sm:text-[10px] uppercase font-bold text-amber-800">Advance Token</span>
-                                  <p className="text-base sm:text-lg font-black text-amber-800">
-                                    ₹{todayPrice.advancePrice} <span className="text-[11px] sm:text-xs font-normal text-amber-700">/ night</span>
+                                  <span className="text-[9px] sm:text-[10px] uppercase font-bold text-red-800">Advance Token</span>
+                                  <p className="text-base sm:text-lg font-black text-red-800">
+                                    ₹{todayPrice.advancePrice} <span className="text-[11px] sm:text-xs font-normal text-red-700">/ night</span>
                                   </p>
                                 </div>
                               </div>
 
                               {customCount > 0 && (
-                                <p className="text-[10px] font-bold text-amber-800 bg-amber-100/70 px-2.5 py-1 rounded-lg border border-amber-200/80">
+                                <p className="text-[10px] font-bold text-red-800 bg-red-100/70 px-2.5 py-1 rounded-lg border border-red-200/80">
                                   📅 {customCount} date(s) have Calendar Custom Prices scheduled (auto-changes 12:00 AM IST)
                                 </p>
                               )}
@@ -2375,7 +2375,7 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => openRoomCalendarModal(room, 'price')}
-                          className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
+                          className="px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 text-xs font-black flex items-center gap-1 shadow-xs transition-all active:scale-95 cursor-pointer"
                           title="Manage Calendar Prices & Booked Dates"
                         >
                           <CalendarDays className="w-3.5 h-3.5" />
@@ -2436,7 +2436,7 @@ export default function AdminDashboardPage() {
 
                   <button
                     onClick={openAddGalleryModal}
-                    className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 shadow-md transition-colors active:scale-95 cursor-pointer"
+                    className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 text-xs font-black flex items-center justify-center gap-1.5 shadow-md transition-colors active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>+ Upload Photo</span>
@@ -2445,10 +2445,10 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Cloudinary & SEO Status Bar */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-red-50 border border-red-200 flex flex-wrap items-center justify-between gap-2.5 text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <span className="font-bold text-amber-950 text-[11px] sm:text-xs">
+                  <span className="font-bold text-red-950 text-[11px] sm:text-xs">
                     Cloudinary CDN: <strong className="font-mono text-slate-900">k4g5pmje</strong> (Active)
                   </span>
                 </div>
@@ -2458,7 +2458,7 @@ export default function AdminDashboardPage() {
                   <a
                     href="/sitemap.xml"
                     target="_blank"
-                    className="text-amber-800 font-bold hover:underline inline-flex items-center gap-1"
+                    className="text-red-800 font-bold hover:underline inline-flex items-center gap-1"
                   >
                     <span>Google Sitemap</span>
                     <ExternalLink className="w-3 h-3" />
@@ -2495,7 +2495,7 @@ export default function AdminDashboardPage() {
                   </p>
                   <button
                     onClick={openAddGalleryModal}
-                    className="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
+                    className="px-5 py-2.5 rounded-xl bg-red-500 text-slate-950 font-black text-xs inline-flex items-center gap-1.5 shadow-md active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Upload First Photo</span>
@@ -2528,7 +2528,7 @@ export default function AdminDashboardPage() {
                             </span>
                           </div>
                           {photo.url.includes('cloudinary.com') && (
-                            <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-amber-500 text-slate-950 text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">
+                            <div className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 bg-red-500 text-slate-950 text-[8px] sm:text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">
                               Cloudinary
                             </div>
                           )}
@@ -2544,7 +2544,7 @@ export default function AdminDashboardPage() {
                           <div>
                             <h4
                               onClick={() => openGalleryPhotoViewer(photo)}
-                              className="text-[11px] sm:text-xs font-bold text-slate-900 line-clamp-1 cursor-pointer hover:text-amber-700"
+                              className="text-[11px] sm:text-xs font-bold text-slate-900 line-clamp-1 cursor-pointer hover:text-red-700"
                             >
                               {photo.title}
                             </h4>
@@ -2557,7 +2557,7 @@ export default function AdminDashboardPage() {
                             <button
                               type="button"
                               onClick={() => openGalleryPhotoViewer(photo)}
-                              className="text-[10px] sm:text-[11px] font-bold text-amber-800 hover:text-amber-900 flex items-center gap-1 cursor-pointer active:scale-95"
+                              className="text-[10px] sm:text-[11px] font-bold text-red-800 hover:text-red-900 flex items-center gap-1 cursor-pointer active:scale-95"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View</span>
@@ -2599,14 +2599,14 @@ export default function AdminDashboardPage() {
 
               <form onSubmit={handleSaveSettings} className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-slate-200 shadow-xs space-y-4 sm:space-y-6">
                 {/* UPI SETTINGS (Crucial for live customer payments) */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200 space-y-3 sm:space-y-4">
-                  <div className="flex items-center gap-2 text-amber-900">
-                    <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0" />
+                <div className="p-4 sm:p-5 rounded-2xl bg-red-50 border border-red-200 space-y-3 sm:space-y-4">
+                  <div className="flex items-center gap-2 text-red-900">
+                    <ShieldCheck className="w-5 h-5 text-red-600 shrink-0" />
                     <h3 className="font-serif font-bold text-sm sm:text-base">
                       UPI QR Code &amp; Bank Configuration
                     </h3>
                   </div>
-                  <p className="text-xs text-amber-800 leading-relaxed">
+                  <p className="text-xs text-red-800 leading-relaxed">
                     Customer checkout QR codes route instant guest payments directly to this verified UPI ID.
                   </p>
 
@@ -2621,7 +2621,7 @@ export default function AdminDashboardPage() {
                         value={settingsData.upiId}
                         onChange={(e) => setSettingsData({ ...settingsData, upiId: e.target.value })}
                         placeholder="e.g. 7008048190@ybl or djpalace@upi"
-                        className="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-white border border-red-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
 
@@ -2635,7 +2635,7 @@ export default function AdminDashboardPage() {
                         value={settingsData.upiPayeeName}
                         onChange={(e) => setSettingsData({ ...settingsData, upiPayeeName: e.target.value })}
                         placeholder="e.g. Hotel DJ Palace"
-                        className="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-white border border-red-300 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
                   </div>
@@ -2656,7 +2656,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={settingsData.hotelName}
                         onChange={(e) => setSettingsData({ ...settingsData, hotelName: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
 
@@ -2668,7 +2668,7 @@ export default function AdminDashboardPage() {
                         type="text"
                         value={settingsData.phone}
                         onChange={(e) => setSettingsData({ ...settingsData, phone: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
 
@@ -2680,7 +2680,7 @@ export default function AdminDashboardPage() {
                         type="email"
                         value={settingsData.email}
                         onChange={(e) => setSettingsData({ ...settingsData, email: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
 
@@ -2692,7 +2692,7 @@ export default function AdminDashboardPage() {
                         type="url"
                         value={settingsData.googleBusinessLink}
                         onChange={(e) => setSettingsData({ ...settingsData, googleBusinessLink: e.target.value })}
-                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                       />
                     </div>
                   </div>
@@ -2705,7 +2705,7 @@ export default function AdminDashboardPage() {
                       rows={2}
                       value={settingsData.address}
                       onChange={(e) => setSettingsData({ ...settingsData, address: e.target.value })}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                      className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                     />
                   </div>
                 </div>
@@ -2713,7 +2713,7 @@ export default function AdminDashboardPage() {
                 <div className="pt-3 border-t border-slate-200 flex justify-end">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center cursor-pointer"
+                    className="w-full sm:w-auto px-8 py-3 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 text-center cursor-pointer"
                   >
                     Save &amp; Update All Settings
                   </button>
@@ -2739,12 +2739,12 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveSection('overview')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 cursor-pointer ${
               activeSection === 'overview'
-                ? 'text-amber-400 font-black'
+                ? 'text-red-400 font-black'
                 : 'text-slate-400 hover:text-slate-200 font-medium'
             }`}
           >
             {activeSection === 'overview' && (
-              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-red-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
             )}
             <LayoutDashboard className="w-5 h-5" />
             <span className="text-[10px] mt-1 tracking-tight">Overview</span>
@@ -2756,12 +2756,12 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveSection('bookings')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 cursor-pointer ${
               activeSection === 'bookings'
-                ? 'text-amber-400 font-black'
+                ? 'text-red-400 font-black'
                 : 'text-slate-400 hover:text-slate-200 font-medium'
             }`}
           >
             {activeSection === 'bookings' && (
-              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-red-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
             )}
             <div className="relative">
               <Calendar className="w-5 h-5" />
@@ -2780,12 +2780,12 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveSection('rooms')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 cursor-pointer ${
               activeSection === 'rooms'
-                ? 'text-amber-400 font-black'
+                ? 'text-red-400 font-black'
                 : 'text-slate-400 hover:text-slate-200 font-medium'
             }`}
           >
             {activeSection === 'rooms' && (
-              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-red-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
             )}
             <div className="relative">
               <BedDouble className="w-5 h-5" />
@@ -2802,16 +2802,16 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveSection('gallery')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 cursor-pointer ${
               activeSection === 'gallery'
-                ? 'text-amber-400 font-black'
+                ? 'text-red-400 font-black'
                 : 'text-slate-400 hover:text-slate-200 font-medium'
             }`}
           >
             {activeSection === 'gallery' && (
-              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-red-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
             )}
             <div className="relative">
               <ImageIcon className="w-5 h-5" />
-              <span className="absolute -top-1 -right-2 bg-slate-800 text-amber-300 text-[8px] font-bold px-1 rounded border border-slate-700">
+              <span className="absolute -top-1 -right-2 bg-slate-800 text-red-300 text-[8px] font-bold px-1 rounded border border-slate-700">
                 {galleryPhotos.length}
               </span>
             </div>
@@ -2824,12 +2824,12 @@ export default function AdminDashboardPage() {
             onClick={() => setActiveSection('settings')}
             className={`relative flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all active:scale-95 cursor-pointer ${
               activeSection === 'settings'
-                ? 'text-amber-400 font-black'
+                ? 'text-red-400 font-black'
                 : 'text-slate-400 hover:text-slate-200 font-medium'
             }`}
           >
             {activeSection === 'settings' && (
-              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
+              <span className="absolute -top-1.5 w-6 h-1 rounded-full bg-red-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></span>
             )}
             <Settings className="w-5 h-5" />
             <span className="text-[10px] mt-1 tracking-tight">Settings</span>
@@ -2878,7 +2878,7 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. Deluxe AC Room / Classic Non-AC Room"
                     value={roomFormData.name}
                     onChange={(e) => setRoomFormData({ ...roomFormData, name: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                 </div>
 
@@ -2917,7 +2917,7 @@ export default function AdminDashboardPage() {
                         }
                         className={`py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                           !roomFormData.isAC
-                            ? 'bg-amber-600 text-white border-amber-600 shadow-md ring-2 ring-amber-300'
+                            ? 'bg-red-600 text-white border-red-600 shadow-md ring-2 ring-red-300'
                             : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-100'
                         }`}
                       >
@@ -2960,7 +2960,7 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Dual Pricing */}
-              <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-4 rounded-2xl bg-red-50/70 border border-red-200/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-black text-slate-800 uppercase mb-1">
                     Full Price Per Night (₹) *
@@ -2972,13 +2972,13 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. 2500"
                     value={roomFormData.fullPrice}
                     onChange={(e) => setRoomFormData({ ...roomFormData, fullPrice: e.target.value })}
-                    className="w-full bg-white border border-amber-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-red-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <span className="text-[10px] text-slate-500">Standard rate when guest chooses full online payment.</span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-black text-amber-900 uppercase mb-1">
+                  <label className="block text-xs font-black text-red-900 uppercase mb-1">
                     Advance Token Per Night (₹) *
                   </label>
                   <input
@@ -2988,14 +2988,14 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. 500"
                     value={roomFormData.advancePrice}
                     onChange={(e) => setRoomFormData({ ...roomFormData, advancePrice: e.target.value })}
-                    className="w-full bg-white border border-amber-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-red-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
-                  <span className="text-[10px] text-amber-800">Small advance token required to secure reservation.</span>
+                  <span className="text-[10px] text-red-800">Small advance token required to secure reservation.</span>
                 </div>
               </div>
 
               {/* Room Specs & Guest Capacity */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-200/80">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 rounded-2xl bg-red-50/50 border border-red-200/80">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Base Guests Included *
@@ -3007,7 +3007,7 @@ export default function AdminDashboardPage() {
                     required
                     value={roomFormData.baseGuests}
                     onChange={(e) => setRoomFormData({ ...roomFormData, baseGuests: Number(e.target.value) || 1 })}
-                    className="w-full bg-white border border-amber-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-red-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <span className="text-[10px] text-slate-500">Standard guests in base fare.</span>
                 </div>
@@ -3023,7 +3023,7 @@ export default function AdminDashboardPage() {
                     required
                     value={roomFormData.maxGuests}
                     onChange={(e) => setRoomFormData({ ...roomFormData, maxGuests: Number(e.target.value) || 1 })}
-                    className="w-full bg-white border border-amber-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-red-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <span className="text-[10px] text-slate-500">Maximum occupants allowed.</span>
                 </div>
@@ -3039,9 +3039,9 @@ export default function AdminDashboardPage() {
                     placeholder="e.g. 500"
                     value={roomFormData.extraGuestPrice}
                     onChange={(e) => setRoomFormData({ ...roomFormData, extraGuestPrice: Number(e.target.value) || 0 })}
-                    className="w-full bg-white border border-amber-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-red-300 rounded-xl px-4 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
-                  <span className="text-[10px] text-amber-800">Per night if guests exceed base.</span>
+                  <span className="text-[10px] text-red-800">Per night if guests exceed base.</span>
                 </div>
 
                 <div>
@@ -3053,7 +3053,7 @@ export default function AdminDashboardPage() {
                     value={roomFormData.bedType}
                     onChange={(e) => setRoomFormData({ ...roomFormData, bedType: e.target.value })}
                     placeholder="e.g. Super King Bed"
-                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-white border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <span className="text-[10px] text-slate-500">e.g. King Bed, Double Bed</span>
                 </div>
@@ -3071,8 +3071,8 @@ export default function AdminDashboardPage() {
                 </div>
 
                 {/* Recommended Image Size Guide Box */}
-                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/90 space-y-2 text-xs">
-                  <div className="flex items-center gap-1.5 font-bold text-amber-950">
+                <div className="p-3.5 rounded-2xl bg-gradient-to-r from-red-50 to-red-50 border border-red-200/90 space-y-2 text-xs">
+                  <div className="flex items-center gap-1.5 font-bold text-red-950">
                     <span className="text-base">📐</span>
                     <span className="uppercase tracking-wider text-[11px] font-black">
                       Recommended Photo Size &amp; Quality (Mobile &amp; PC Best View):
@@ -3080,32 +3080,32 @@ export default function AdminDashboardPage() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
-                    <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200 shadow-2xs">
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-red-200 shadow-2xs">
                       <span className="text-slate-500 font-bold block text-[10px] uppercase">Best Pixel Size</span>
-                      <strong className="text-amber-900 text-xs sm:text-sm font-black block mt-0.5">
+                      <strong className="text-red-900 text-xs sm:text-sm font-black block mt-0.5">
                         1920 × 1080 px
                       </strong>
                       <span className="text-[10px] text-slate-500">Full HD (ya min. 1200 × 800 px)</span>
                     </div>
 
-                    <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200 shadow-2xs">
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-red-200 shadow-2xs">
                       <span className="text-slate-500 font-bold block text-[10px] uppercase">Photo Orientation</span>
-                      <strong className="text-amber-900 text-xs sm:text-sm font-black block mt-0.5">
+                      <strong className="text-red-900 text-xs sm:text-sm font-black block mt-0.5">
                         Landscape (16:9 / 4:3)
                       </strong>
                       <span className="text-[10px] text-slate-500">Horizontal (Phone aada karke)</span>
                     </div>
 
-                    <div className="bg-white/90 p-2.5 rounded-xl border border-amber-200 shadow-2xs">
+                    <div className="bg-white/90 p-2.5 rounded-xl border border-red-200 shadow-2xs">
                       <span className="text-slate-500 font-bold block text-[10px] uppercase">Format &amp; File Size</span>
-                      <strong className="text-amber-900 text-xs sm:text-sm font-black block mt-0.5">
+                      <strong className="text-red-900 text-xs sm:text-sm font-black block mt-0.5">
                         JPG, PNG, WEBP
                       </strong>
                       <span className="text-[10px] text-slate-500">Max 10MB (Auto-compressed)</span>
                     </div>
                   </div>
 
-                  <p className="text-[10px] text-amber-800 leading-snug">
+                  <p className="text-[10px] text-red-800 leading-snug">
                     💡 <strong>Pro Tip:</strong> Hotel websites par hamesha <strong>Horizontal (Landscape / Aada)</strong> photos sabse badhiya dikhti hain. Pehli photo room ke bed aur bedroom ki main photo rakhein.
                   </p>
                 </div>
@@ -3113,7 +3113,7 @@ export default function AdminDashboardPage() {
                 {/* Upload Dropzone */}
                 <div
                   onClick={() => fileInputRef.current?.click()}
-                  className="border-2 border-dashed border-amber-400 bg-amber-50/40 hover:bg-amber-50 hover:border-amber-500 rounded-2xl p-6 text-center cursor-pointer transition-colors"
+                  className="border-2 border-dashed border-red-400 bg-red-50/40 hover:bg-red-50 hover:border-red-500 rounded-2xl p-6 text-center cursor-pointer transition-colors"
                 >
                   <input
                     ref={fileInputRef}
@@ -3124,7 +3124,7 @@ export default function AdminDashboardPage() {
                     className="hidden"
                   />
                   <div className="flex flex-col items-center justify-center space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center">
                       <Upload className="w-6 h-6" />
                     </div>
                     <div>
@@ -3136,7 +3136,7 @@ export default function AdminDashboardPage() {
                       </p>
                     </div>
                     {isCompressingImages && (
-                      <p className="text-xs font-bold text-amber-700 animate-pulse">
+                      <p className="text-xs font-bold text-red-700 animate-pulse">
                         Optimizing &amp; uploading images, please wait...
                       </p>
                     )}
@@ -3159,7 +3159,7 @@ export default function AdminDashboardPage() {
                         />
                         {/* Cover Badge on First Photo */}
                         {idx === 0 && (
-                          <div className="absolute top-1.5 left-1.5 bg-amber-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-md z-10 pointer-events-none">
+                          <div className="absolute top-1.5 left-1.5 bg-red-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-md shadow-md z-10 pointer-events-none">
                             ★ Cover
                           </div>
                         )}
@@ -3187,7 +3187,7 @@ export default function AdminDashboardPage() {
                               e.preventDefault();
                               handleMakeCoverPhoto(idx);
                             }}
-                            className="absolute bottom-1.5 left-1.5 text-[9px] font-bold bg-slate-950/85 hover:bg-amber-500 hover:text-slate-950 text-white px-2 py-1 rounded shadow backdrop-blur-sm active:scale-95 transition-all z-10 cursor-pointer"
+                            className="absolute bottom-1.5 left-1.5 text-[9px] font-bold bg-slate-950/85 hover:bg-red-500 hover:text-slate-950 text-white px-2 py-1 rounded shadow backdrop-blur-sm active:scale-95 transition-all z-10 cursor-pointer"
                           >
                             Set Cover
                           </button>
@@ -3199,37 +3199,37 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Guaranteed Fixed Universal Amenities Card (Auto-Set For All Rooms) */}
-              <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200/90 space-y-3">
+              <div className="p-4 rounded-2xl bg-gradient-to-r from-red-50 to-red-50 border border-red-200/90 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-black uppercase tracking-wide text-amber-950 flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-amber-600" />
+                  <span className="text-xs font-black uppercase tracking-wide text-red-950 flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-red-600" />
                     Guaranteed Universal Amenities (Fixed for All Rooms)
                   </span>
-                  <span className="text-[10px] font-bold text-amber-800 bg-amber-200/80 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-red-800 bg-red-200/80 px-2 py-0.5 rounded-full">
                     Auto-Configured
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-slate-800">
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>📶</span> <span className="font-semibold">Free High-Speed Wi-Fi</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>🚿</span> <span className="font-semibold">24/7 Hot Water Geyser</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>🚽</span> <span className="font-semibold">Personal Attached Washroom</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>🛕</span> <span className="font-semibold">Rooftop Live Mandir View</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>⚡</span> <span className="font-semibold">24/7 Electricity Backup</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs">
                     <span>🛎️</span> <span className="font-semibold">Dedicated 24/7 Room Service</span>
                   </div>
-                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-amber-200/60 shadow-2xs font-bold text-amber-900">
+                  <div className="flex items-center gap-1.5 bg-white/90 p-2 rounded-xl border border-red-200/60 shadow-2xs font-bold text-red-900">
                     <span>{roomFormData.isAC ? '❄️' : '🌀'}</span>{' '}
                     <span>{roomFormData.isAC ? 'Air Conditioned (AC)' : 'Ceiling Fan (Non-AC)'}</span>
                   </div>
@@ -3240,8 +3240,8 @@ export default function AdminDashboardPage() {
                   )}
                 </div>
 
-                <p className="text-[11px] text-amber-900 font-medium pt-1">
-                  ★ <strong>Prime Mandir Proximity:</strong> Shree Jagannath Temple is only 100 meters walk from the property, with direct live view of Patitapabana flag from building rooftop. (Building me koi room me balcony nahi hai).
+                <p className="text-[11px] text-red-900 font-medium pt-1">
+                  ★ <strong>Prime Puri Location:</strong> Situated on Light House Baliapanda Road, Near Kriyayogo Asram, Puri - 752001 with 24x7 Free WiFi.
                 </p>
               </div>
 
@@ -3252,7 +3252,7 @@ export default function AdminDashboardPage() {
                     type="checkbox"
                     checked={roomFormData.isFeatured}
                     onChange={(e) => setRoomFormData({ ...roomFormData, isFeatured: e.target.checked })}
-                    className="w-4 h-4 text-amber-600 rounded-md focus:ring-amber-500"
+                    className="w-4 h-4 text-red-600 rounded-md focus:ring-red-500"
                   />
                   <span>Featured Room (Show prominently on Homepage)</span>
                 </label>
@@ -3262,7 +3262,7 @@ export default function AdminDashboardPage() {
                     type="checkbox"
                     checked={roomFormData.isAvailable}
                     onChange={(e) => setRoomFormData({ ...roomFormData, isAvailable: e.target.checked })}
-                    className="w-4 h-4 text-amber-600 rounded-md focus:ring-amber-500"
+                    className="w-4 h-4 text-red-600 rounded-md focus:ring-red-500"
                   />
                   <span>Active &amp; Available for Booking</span>
                 </label>
@@ -3282,7 +3282,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingRoom}
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all disabled:opacity-50 active:scale-95 cursor-pointer text-center"
+                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all disabled:opacity-50 active:scale-95 cursor-pointer text-center"
                 >
                   {isSubmittingRoom
                     ? 'Saving...'
@@ -3321,7 +3321,7 @@ export default function AdminDashboardPage() {
               <div className="px-4 pt-4 pb-3 sm:px-6 sm:py-4 border-b border-slate-800 shrink-0 bg-slate-900 text-white space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="min-w-0 pr-2">
-                    <div className="flex items-center gap-1.5 text-amber-400 text-[11px] font-bold uppercase tracking-wider">
+                    <div className="flex items-center gap-1.5 text-red-400 text-[11px] font-bold uppercase tracking-wider">
                       <CalendarDays className="w-4 h-4" />
                       <span>Room Calendar &amp; Midnight Auto-Pricing (IST)</span>
                     </div>
@@ -3347,10 +3347,10 @@ export default function AdminDashboardPage() {
                       ₹{selectedRoomForCalendar.fullPrice} <span className="text-slate-400 font-normal">/ Adv ₹{selectedRoomForCalendar.advancePrice}</span>
                     </span>
                   </div>
-                  <div className="bg-amber-500/15 px-3 py-2 rounded-xl border border-amber-500/40">
-                    <span className="text-amber-300 block text-[10px]">Live Right Now (IST {todayStr})</span>
-                    <span className="font-black text-amber-400">
-                      ₹{liveTodayRate.fullPrice} <span className="text-amber-200/80 font-normal">/ Adv ₹{liveTodayRate.advancePrice}</span>
+                  <div className="bg-red-500/15 px-3 py-2 rounded-xl border border-red-500/40">
+                    <span className="text-red-300 block text-[10px]">Live Right Now (IST {todayStr})</span>
+                    <span className="font-black text-red-400">
+                      ₹{liveTodayRate.fullPrice} <span className="text-red-200/80 font-normal">/ Adv ₹{liveTodayRate.advancePrice}</span>
                     </span>
                   </div>
                 </div>
@@ -3362,7 +3362,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setCalendarMode('price')}
                     className={`py-2 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       calendarMode === 'price'
-                        ? 'bg-amber-500 text-slate-950 shadow-sm'
+                        ? 'bg-red-500 text-slate-950 shadow-sm'
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
@@ -3389,11 +3389,11 @@ export default function AdminDashboardPage() {
                 {calendarMode === 'price' ? (
                   <>
                     {/* Pricing Explanation Banner */}
-                    <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2 leading-relaxed">
+                    <div className="p-3 rounded-2xl bg-red-50 border border-red-200/80 text-xs text-red-950 flex items-start gap-2 leading-relaxed">
                       <span className="text-base shrink-0 mt-0.5">🕛</span>
                       <div>
                         <strong>Automatic 12:00 AM Rat (India/Kolkata IST) Price Switch:</strong>
-                        <p className="text-[11px] text-amber-900 mt-0.5">
+                        <p className="text-[11px] text-red-900 mt-0.5">
                           Niche calendar me kisi bhi date par click karke ya From-To date chunkar naya rate set karein. Thik rat 12 baje (IST) website par auto us din ka rate chalega, aur jis din koi custom rate nahi hoga us din apne aap room ka <strong>Original Price (₹{selectedRoomForCalendar.fullPrice})</strong> dikhega!
                         </p>
                       </div>
@@ -3403,7 +3403,7 @@ export default function AdminDashboardPage() {
                     <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
                       <div className="flex items-center justify-between">
                         <span className="text-[11px] font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                          <IndianRupee className="w-3.5 h-3.5 text-amber-600" />
+                          <IndianRupee className="w-3.5 h-3.5 text-red-600" />
                           <span>Set Custom Rate for Selected Date(s)</span>
                         </span>
                         <span className="text-[10px] font-bold text-slate-500">India Time (IST)</span>
@@ -3419,7 +3419,7 @@ export default function AdminDashboardPage() {
                               setPriceStart(e.target.value);
                               if (!priceEnd || priceEnd < e.target.value) setPriceEnd(e.target.value);
                             }}
-                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                         <div>
@@ -3429,7 +3429,7 @@ export default function AdminDashboardPage() {
                             value={priceEnd}
                             min={priceStart}
                             onChange={(e) => setPriceEnd(e.target.value)}
-                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-semibold focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                         <div>
@@ -3440,7 +3440,7 @@ export default function AdminDashboardPage() {
                             placeholder={String(selectedRoomForCalendar.fullPrice)}
                             value={customFullInput}
                             onChange={(e) => setCustomFullInput(e.target.value)}
-                            className="w-full text-xs p-2 rounded-xl border border-amber-400 bg-white font-black text-slate-900 focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-red-400 bg-white font-black text-slate-900 focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                         <div>
@@ -3451,7 +3451,7 @@ export default function AdminDashboardPage() {
                             placeholder={String(selectedRoomForCalendar.advancePrice)}
                             value={customAdvInput}
                             onChange={(e) => setCustomAdvInput(e.target.value)}
-                            className="w-full text-xs p-2 rounded-xl border border-amber-400 bg-white font-black text-amber-800 focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-red-400 bg-white font-black text-red-800 focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                       </div>
@@ -3460,7 +3460,7 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={handleApplyDatePrice}
-                          className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer"
+                          className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Apply Price to Date(s)</span>
@@ -3492,7 +3492,7 @@ export default function AdminDashboardPage() {
                     {/* Fast Date Range Blocker (For phone/offline guests) */}
                     <div className="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
                       <span className="text-[11px] font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                        <Lock className="w-3.5 h-3.5 text-amber-600" />
+                        <Lock className="w-3.5 h-3.5 text-red-600" />
                         <span>Fast Range Blocker (For Offline / Call Bookings)</span>
                       </span>
 
@@ -3503,7 +3503,7 @@ export default function AdminDashboardPage() {
                             type="date"
                             value={rangeStart}
                             onChange={(e) => setRangeStart(e.target.value)}
-                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                         <div>
@@ -3512,7 +3512,7 @@ export default function AdminDashboardPage() {
                             type="date"
                             value={rangeEnd}
                             onChange={(e) => setRangeEnd(e.target.value)}
-                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-amber-500"
+                            className="w-full text-xs p-2 rounded-xl border border-slate-300 bg-white font-medium focus:ring-2 focus:ring-red-500"
                           />
                         </div>
                       </div>
@@ -3566,7 +3566,7 @@ export default function AdminDashboardPage() {
                   </button>
 
                   <div className="text-center">
-                    <span className="text-sm sm:text-base font-serif font-black text-amber-400 block tracking-wide">
+                    <span className="text-sm sm:text-base font-serif font-black text-red-400 block tracking-wide">
                       {monthName}
                     </span>
                     <span className="text-[10px] text-slate-400">
@@ -3620,14 +3620,14 @@ export default function AdminDashboardPage() {
                         }
                         className={`h-14 sm:h-16 rounded-xl p-1 flex flex-col items-center justify-between text-center transition-all cursor-pointer active:scale-90 select-none relative ${
                           isSelectedForPrice
-                            ? 'bg-amber-400 text-slate-950 font-black ring-2 ring-amber-600 shadow-sm'
+                            ? 'bg-red-400 text-slate-950 font-black ring-2 ring-red-600 shadow-sm'
                             : isBooked && calendarMode === 'booked'
                             ? 'bg-red-500 hover:bg-red-600 text-white font-black shadow-xs ring-2 ring-red-400/50'
                             : dayPrice.isCustomPrice
-                            ? 'bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-400'
+                            ? 'bg-red-50 hover:bg-red-100 text-red-950 border-2 border-red-400'
                             : isBooked
                             ? 'bg-red-50 text-red-800 border border-red-300'
-                            : 'bg-white hover:bg-amber-50 text-slate-800 border border-slate-200/80 hover:border-amber-300'
+                            : 'bg-white hover:bg-red-50 text-slate-800 border border-slate-200/80 hover:border-red-300'
                         }`}
                       >
                         <div className="flex items-center justify-between w-full px-1">
@@ -3653,7 +3653,7 @@ export default function AdminDashboardPage() {
                             <span
                               className={`text-[9px] sm:text-[10px] block leading-none ${
                                 dayPrice.isCustomPrice || isSelectedForPrice
-                                  ? 'font-black text-amber-950'
+                                  ? 'font-black text-red-950'
                                   : 'font-semibold text-slate-500'
                               }`}
                             >
@@ -3672,7 +3672,7 @@ export default function AdminDashboardPage() {
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-slate-700">
                         Custom Scheduled Dates:{' '}
-                        <strong className="text-amber-700 font-black">{customDateEntries.length} Days</strong>
+                        <strong className="text-red-700 font-black">{customDateEntries.length} Days</strong>
                       </span>
                       {customDateEntries.length > 0 && (
                         <button
@@ -3699,7 +3699,7 @@ export default function AdminDashboardPage() {
                         {customDateEntries.map(([d, p]) => (
                           <span
                             key={d}
-                            className="text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-300 px-2 py-0.5 rounded-lg flex items-center gap-1.5 shadow-2xs"
+                            className="text-[10px] font-bold bg-red-100 text-red-950 border border-red-300 px-2 py-0.5 rounded-lg flex items-center gap-1.5 shadow-2xs"
                           >
                             <span>
                               {d}: ₹{p.fullPrice} (Adv ₹{p.advancePrice})
@@ -3771,7 +3771,7 @@ export default function AdminDashboardPage() {
                   type="button"
                   onClick={handleSaveRoomCalendar}
                   disabled={isSavingCalendar}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-red-500 hover:from-red-400 hover:to-red-400 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-50"
                 >
                   {isSavingCalendar ? 'Saving Changes...' : '✓ Save & Publish to Website'}
                 </button>
@@ -3792,8 +3792,8 @@ export default function AdminDashboardPage() {
 
             <div className="flex items-center justify-between px-4 pt-1 pb-3 sm:px-6 sm:py-5 border-b border-slate-100 shrink-0">
               <div className="flex items-center gap-2 sm:gap-2.5">
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                  <ImageIcon className="w-5 h-5 text-amber-700" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-red-100 text-red-800 flex items-center justify-center shrink-0">
+                  <ImageIcon className="w-5 h-5 text-red-700" />
                 </div>
                 <div>
                   <h3 className="text-base sm:text-lg font-serif font-black text-slate-900">
@@ -3828,7 +3828,7 @@ export default function AdminDashboardPage() {
                   />
 
                   {galleryFormData.imageData ? (
-                    <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-amber-300 shadow-xs group">
+                    <div className="relative h-48 sm:h-56 rounded-2xl overflow-hidden border-2 border-red-300 shadow-xs group">
                       <img
                         src={galleryFormData.imageData}
                         alt="Preview"
@@ -3838,7 +3838,7 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => galleryFileInputRef.current?.click()}
-                          className="px-4 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold shadow-md hover:bg-amber-50 cursor-pointer active:scale-95"
+                          className="px-4 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold shadow-md hover:bg-red-50 cursor-pointer active:scale-95"
                         >
                           Change Photo
                         </button>
@@ -3847,9 +3847,9 @@ export default function AdminDashboardPage() {
                   ) : (
                     <div
                       onClick={() => galleryFileInputRef.current?.click()}
-                      className="h-36 sm:h-44 border-2 border-dashed border-amber-300 hover:border-amber-500 rounded-2xl flex flex-col items-center justify-center cursor-pointer bg-amber-50/40 hover:bg-amber-50/70 transition-all p-3 sm:p-4 text-center group active:scale-98"
+                      className="h-36 sm:h-44 border-2 border-dashed border-red-300 hover:border-red-500 rounded-2xl flex flex-col items-center justify-center cursor-pointer bg-red-50/40 hover:bg-red-50/70 transition-all p-3 sm:p-4 text-center group active:scale-98"
                     >
-                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform shrink-0">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform shrink-0">
                         <Upload className="w-5 h-5 sm:w-6 sm:h-6" />
                       </div>
                       <span className="text-xs font-bold text-slate-800">
@@ -3870,17 +3870,17 @@ export default function AdminDashboardPage() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Live Rooftop Shree Jagannath Temple View"
+                    placeholder="e.g. Royal Suite Room - Hotel DJ Palace"
                     value={galleryFormData.title}
                     onChange={(e) => {
                       const t = e.target.value;
                       setGalleryFormData((prev) => ({
                         ...prev,
                         title: t,
-                        altText: `${t} - Hotel DJ Palace Puri Odisha near Jagannath Temple`,
+                        altText: `${t} - Hotel DJ Palace Puri Odisha Light House Baliapanda Road Puri`,
                       }));
                     }}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                 </div>
 
@@ -3892,7 +3892,7 @@ export default function AdminDashboardPage() {
                   <select
                     value={galleryFormData.category}
                     onChange={(e) => setGalleryFormData({ ...galleryFormData, category: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-red-500 cursor-pointer"
                   >
                     <option value="Rooms">Rooms</option>
                     <option value="Suites">Suites</option>
@@ -3909,14 +3909,14 @@ export default function AdminDashboardPage() {
                 <div>
                   <label className="block text-xs font-bold text-slate-700 uppercase mb-1 flex items-center justify-between">
                     <span>Google Image SEO Alt Text</span>
-                    <span className="text-[10px] text-amber-700 font-bold">Auto-Optimized</span>
+                    <span className="text-[10px] text-red-700 font-bold">Auto-Optimized</span>
                   </label>
                   <input
                     type="text"
                     value={galleryFormData.altText}
                     onChange={(e) => setGalleryFormData({ ...galleryFormData, altText: e.target.value })}
                     placeholder="e.g. Hotel DJ Palace Puri Odisha - Presidential Suite Luxury View"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                   <p className="text-[10px] text-slate-500 mt-1">
                     This text helps Google Image Search index this image when travelers search for &ldquo;Hotel DJ Palace Puri&rdquo;.
@@ -3932,8 +3932,8 @@ export default function AdminDashboardPage() {
                     type="text"
                     value={galleryFormData.caption}
                     onChange={(e) => setGalleryFormData({ ...galleryFormData, caption: e.target.value })}
-                    placeholder="e.g. Live darshan of Shree Jagannath Temple Patitapabana flag from homestay rooftop"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    placeholder="e.g. Luxury Suite Room with 24x7 Free WiFi"
+                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-red-500"
                   />
                 </div>
               </div>
@@ -3951,7 +3951,7 @@ export default function AdminDashboardPage() {
                 <button
                   type="submit"
                   disabled={isUploadingGallery}
-                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                  className="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-black text-xs sm:text-sm shadow-md transition-all disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                 >
                   {isUploadingGallery ? (
                     <>
@@ -3979,11 +3979,11 @@ export default function AdminDashboardPage() {
 
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-amber-100 text-amber-700">
+                <div className="p-2 rounded-xl bg-red-100 text-red-700">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-base">Install RS Admin App</h3>
+                  <h3 className="font-bold text-slate-900 text-base">Install DJP Admin App</h3>
                   <p className="text-xs text-slate-500">Android &amp; Mobile Setup</p>
                 </div>
               </div>
@@ -3997,12 +3997,12 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm text-slate-600">
-              <div className="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1.5">
-                <p className="font-bold text-amber-900">📲 Android Mobile (Chrome) me Install kaise karein:</p>
-                <ol className="list-decimal list-inside space-y-1 text-amber-800 text-xs">
+              <div className="p-3.5 rounded-2xl bg-red-50/80 border border-red-200 space-y-1.5">
+                <p className="font-bold text-red-900">📲 Android Mobile (Chrome) me Install kaise karein:</p>
+                <ol className="list-decimal list-inside space-y-1 text-red-800 text-xs">
                   <li>Chrome browser me upar right corner ke <strong>3 dots (⋮)</strong> par click karein.</li>
                   <li>Menu me <strong>&quot;Install app&quot;</strong> ya <strong>&quot;Add to Home screen&quot;</strong> par tap karein.</li>
-                  <li><strong>&quot;Install&quot;</strong> par click karein. RS Admin aapke mobile me app bankar save ho jayega!</li>
+                  <li><strong>&quot;Install&quot;</strong> par click karein. DJP Admin aapke mobile me app bankar save ho jayega!</li>
                 </ol>
               </div>
 
@@ -4018,7 +4018,7 @@ export default function AdminDashboardPage() {
             <button
               type="button"
               onClick={() => setShowInstallHelp(false)}
-              className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs cursor-pointer active:scale-95"
+              className="w-full py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-bold text-xs cursor-pointer active:scale-95"
             >
               Samajh Gaya (Done)
             </button>
@@ -4040,7 +4040,7 @@ export default function AdminDashboardPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="min-w-0 pr-3">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-red-400 bg-red-500/20 px-2 py-0.5 rounded">
                 {viewingGalleryPhoto.category || 'Rooms'}
               </span>
               <h3 className="text-sm sm:text-base font-bold text-white truncate mt-1">

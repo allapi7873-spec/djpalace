@@ -261,7 +261,7 @@ export default function CustomerDashboardPage() {
                 Need Help with Check-in or UTR Verification?
               </h3>
               <p className="text-[11px] sm:text-xs text-slate-500 leading-relaxed">
-                Our hotel reception is located just 100 meters from Shree Jagannath Temple. Reach out directly for priority service.
+                Our hotel reception is located at Light House Baliapanda Road, Near Kriyayogo Asram, Puri. Reach out directly for priority service.
               </p>
 
               <div className="grid grid-cols-2 gap-2 pt-1">
@@ -298,7 +298,7 @@ export default function CustomerDashboardPage() {
                 <div className="flex items-start gap-2 bg-red-50/70 p-2.5 rounded-xl border border-red-100">
                   <span className="text-base shrink-0">🛕</span>
                   <div>
-                    <strong className="block text-[11px] text-red-950 font-bold">100m to Shree Jagannath Temple</strong>
+                    <strong className="block text-[11px] text-red-950 font-bold">Light House Baliapanda Road, Puri</strong>
                     <span className="text-[10px] text-red-800 leading-tight block">
                       Light House Baliapanda Road, Near Kriyayogo Asram. Walk to temple in 2 minutes.
                     </span>
@@ -400,7 +400,7 @@ export default function CustomerDashboardPage() {
                 </h3>
                 <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
                   {filterStatus === 'all'
-                    ? 'You have not booked any rooms yet. Explore our luxury suites just 100 meters from Shree Jagannath Temple.'
+                    ? 'You have not booked any rooms yet. Explore our luxury suites at Light House Baliapanda Road, Near Kriyayogo Asram, Puri.'
                     : `No bookings match the "${filterStatus}" filter.`}
                 </p>
                 <Link
@@ -479,7 +479,7 @@ export default function CustomerDashboardPage() {
                               {b.roomName}
                             </h3>
                             <div className="flex items-center gap-1.5 text-[10px] text-red-900 font-semibold mt-0.5">
-                              <span>🛕 100m to Shree Jagannath Temple</span>
+                              <span>🛕 Light House Baliapanda Road, Puri</span>
                               <span>•</span>
                               <span>🚩 Rooftop View</span>
                             </div>

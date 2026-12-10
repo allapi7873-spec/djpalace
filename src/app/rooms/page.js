@@ -22,7 +22,7 @@ export const metadata = {
       'Book Suite Rooms, Deluxe Rooms & Super Deluxe Rooms at Hotel DJ Palace, Puri with 24x7 Free WiFi.',
     url: `${BRAND.siteUrl}/rooms`,
     siteName: BRAND.name,
-    images: [{ url: '/rooms/room-1.jpg', width: 1200, height: 630, alt: 'Hotel DJ Palace Puri Luxury Rooms' }],
+    images: [{ url: '/hero-pc.png', width: 1200, height: 630, alt: 'Hotel DJ Palace Puri Luxury Rooms' }],
   },
 };
 
@@ -90,7 +90,7 @@ export default async function RoomsPage() {
                     className="block relative h-48 sm:h-52 w-full overflow-hidden bg-gray-100 cursor-pointer"
                   >
                     <Image
-                      src={room.images?.[0] || '/rooms/room-1.jpg'}
+                      src={room.images?.[0] || '/hero-pc.png'}
                       alt={`${room.name} - Hotel DJ Palace Puri`}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -198,7 +198,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
   const conflictingDates = requestedNightDates.filter((dStr) => bookedDatesList.includes(dStr));
   const isDateRangeBooked = conflictingDates.length > 0;
 
-  const imagesList = room.images && room.images.length > 0 ? room.images : ['/rooms/room-1.jpg'];
+  const imagesList = room.images && room.images.length > 0 ? room.images : ['/hero-pc.png'];
 
   const handleNextImage = () => {
     setSelectedImage((prev) => (prev + 1) % imagesList.length);
@@ -566,7 +566,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-red-200/80 shadow-md">
               <div className="relative h-64 sm:h-80 md:h-96 w-full bg-gray-900 group">
                 <Image
-                  src={imagesList[selectedImage] || '/rooms/room-1.jpg'}
+                  src={imagesList[selectedImage] || '/hero-pc.png'}
                   alt={room.name}
                   fill
                   className="object-cover"
@@ -648,10 +648,10 @@ export default function RoomDetailClient({ initialRoom, id }) {
                   <span className="text-xl">🛕</span>
                   <div>
                     <p className="font-black text-red-950 text-xs sm:text-sm">
-                      Prime Location: Only 100 Meters to Shree Jagannath Temple, Puri!
+                      Prime Location: Prime Location: Light House Baliapanda Road, Puri!
                     </p>
                     <p className="text-[11px] text-red-800">
-                      Just 2 mins walk • Direct live view of Jagannath Mandir &amp; Patitapabana flag from building rooftop terrace.
+                      Near Kriyayogo Asram, Puri - 752001 • Suite, Deluxe &amp; Super Deluxe Rooms with 24x7 Free WiFi.
                     </p>
                   </div>
                 </div>

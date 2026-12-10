@@ -31,7 +31,7 @@ export async function PUT(req, { params }) {
     if (status === 'confirmed') {
       try {
         await sendOneSignalNotification({
-          heading: '🎉 Booking Confirmed - RS Home Stay',
+          heading: '🎉 Booking Confirmed - Hotel DJ Palace',
           message: `Greetings ${updated.customerName}! Your reservation (${updated.bookingId}) is verified and confirmed. You can now download your official invoice in your dashboard.`,
           url: `/dashboard`,
           data: { bookingId: updated.bookingId, status: 'confirmed' },

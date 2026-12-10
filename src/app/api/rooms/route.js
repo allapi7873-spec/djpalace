@@ -88,7 +88,7 @@ export async function POST(req) {
       extraGuestPrice: extraPriceNum,
       bedType: bedType || 'King Size Bed',
       amenities: fixedAmenities,
-      images: Array.isArray(images) && images.length > 0 ? images : ['/rooms/room-1.jpg'],
+      images: Array.isArray(images) && images.length > 0 ? images : ['/hero-pc.png'],
       isAvailable: isAvailable !== undefined ? !!isAvailable : true,
       isFeatured: !!isFeatured,
       bookedDates: Array.isArray(body.bookedDates) ? body.bookedDates : [],
