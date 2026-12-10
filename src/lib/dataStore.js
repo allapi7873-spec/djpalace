@@ -256,9 +256,9 @@ global._memStore = global._memStore || {
     {
       _id: 'admin_1',
       name: 'Hotel DJ Palace Admin',
-      email: process.env.ADMIN_EMAIL || 'djpalace01@gmail.com',
+      email: process.env.ADMIN_EMAIL || 'djpalace@mail.com',
       phone: '+917008048190',
-      password: hashPassword(process.env.ADMIN_PASSWORD || 'djpalace_admin_2026'),
+      password: hashPassword(process.env.ADMIN_PASSWORD || 'Djpalace@2026'),
       role: 'admin',
     }
   ],

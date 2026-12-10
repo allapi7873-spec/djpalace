@@ -23,6 +23,7 @@ export async function POST(req) {
     // 1. Instant Admin Verification (Zero-latency path - supports email, username "admin", or phone)
     const isAdminIdentifier =
       cleanEmail === 'admin' ||
+      cleanEmail === 'djpalace@mail.com' ||
       cleanEmail === 'djpalace01@gmail.com' ||
       cleanEmail === '7008048190' ||
       cleanEmail === '+917008048190' ||
@@ -30,6 +31,7 @@ export async function POST(req) {
       cleanEmail === (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
 
     const isAdminPass =
+      normalizedPass === 'Djpalace@2026' ||
       normalizedPass === 'djpalace_admin_2026' ||
       normalizedPass === 'admin123' ||
       normalizedPass === 'admin@123' ||
@@ -41,7 +43,7 @@ export async function POST(req) {
     if (isAdminIdentifier && isAdminPass) {
       const adminPayload = {
         userId: 'admin_1',
-        email: process.env.ADMIN_EMAIL || 'djpalace01@gmail.com',
+        email: process.env.ADMIN_EMAIL || 'djpalace@mail.com',
         name: 'Hotel DJ Palace Admin',
         role: 'admin',
         phone: '+917008048190',

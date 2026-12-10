@@ -6,15 +6,15 @@ import { ShieldCheck, Lock, Mail, AlertCircle, ArrowRight, Eye, EyeOff, Zap } fr
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('djpalace01@gmail.com');
-  const [password, setPassword] = useState('djpalace_admin_2026');
+  const [email, setEmail] = useState('djpalace@mail.com');
+  const [password, setPassword] = useState('Djpalace@2026');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const fillAdminCredentials = () => {
-    setEmail('djpalace01@gmail.com');
-    setPassword('djpalace_admin_2026');
+    setEmail('djpalace@mail.com');
+    setPassword('Djpalace@2026');
     setError('');
   };
 
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
             <div className="relative">
               <input
                 type="text"
-                placeholder="djpalace01@gmail.com or 7008048190"
+                placeholder="djpalace@mail.com or 7008048190"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full text-xs p-3 pl-9 bg-black/60 border border-white/10 text-white rounded-xl focus:border-red-500 focus:outline-none"
@@ -140,10 +140,10 @@ export default function AdminLoginPage() {
 
         <div className="p-3 rounded-2xl bg-black/50 border border-white/10 text-center text-[11px] text-zinc-400 space-y-1">
           <p>
-            Admin ID: <strong className="text-red-400 font-mono">djpalace01@gmail.com</strong> or <strong className="text-red-400 font-mono">admin</strong>
+            Admin ID: <strong className="text-red-400 font-mono">djpalace@mail.com</strong> or <strong className="text-red-400 font-mono">admin</strong>
           </p>
           <p>
-            Password: <strong className="text-red-400 font-mono">djpalace_admin_2026</strong> or <strong className="text-red-400 font-mono">admin123</strong>
+            Password: <strong className="text-red-400 font-mono">Djpalace@2026</strong>
           </p>
         </div>
       </div>

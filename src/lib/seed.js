@@ -139,10 +139,10 @@ async function seed() {
     console.log('Connected successfully!');
 
     // 1. Seed or Verify Admin User
-    const adminEmail = process.env.ADMIN_EMAIL || 'djpalace01@gmail.com';
+    const adminEmail = process.env.ADMIN_EMAIL || 'djpalace@mail.com';
     let admin = await User.findOne({ email: adminEmail });
     if (!admin) {
-      const passwordHash = hashPassword(process.env.ADMIN_PASSWORD || 'djpalace_admin_2026');
+      const passwordHash = hashPassword(process.env.ADMIN_PASSWORD || 'Djpalace@2026');
       admin = await User.create({
         name: 'Hotel DJ Palace Admin',
         email: adminEmail,
