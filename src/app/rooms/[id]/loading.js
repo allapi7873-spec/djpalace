@@ -7,8 +7,8 @@ export default function RoomDetailLoading() {
 
         {/* Floating Quick Status Pill */}
         <div className="flex items-center justify-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-bold shadow-xs">
-            <div className="w-2 h-2 rounded-full bg-amber-500 animate-ping" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-700 text-xs font-bold shadow-xs">
+            <div className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
             <span>Opening Room Details & Live Rates...</span>
           </div>
         </div>
@@ -28,7 +28,7 @@ export default function RoomDetailLoading() {
 
             {/* Room Title & Features Skeleton */}
             <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-slate-200 space-y-4 shadow-xs">
-              <div className="h-4 w-32 bg-amber-200/80 rounded" />
+              <div className="h-4 w-32 bg-red-200/80 rounded" />
               <div className="h-8 w-3/4 bg-slate-300 rounded" />
               <div className="flex gap-2">
                 <div className="h-6 w-24 bg-blue-100 rounded-lg" />
@@ -50,10 +50,10 @@ export default function RoomDetailLoading() {
 
           {/* Right Column: Booking Widget Skeleton */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-md space-y-4">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-red-200/80 shadow-md space-y-4">
               <div className="flex justify-between items-center pb-3 border-b border-slate-100">
                 <div className="h-8 w-28 bg-slate-200 rounded" />
-                <div className="h-8 w-24 bg-amber-100 rounded-xl" />
+                <div className="h-8 w-24 bg-red-100 rounded-xl" />
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="h-10 bg-slate-100 rounded-xl" />
@@ -64,7 +64,7 @@ export default function RoomDetailLoading() {
                 <div className="h-10 bg-slate-100 rounded-xl" />
               </div>
               <div className="h-20 bg-slate-100 rounded-xl" />
-              <div className="h-12 bg-gradient-to-r from-amber-400/50 to-yellow-400/50 rounded-xl" />
+              <div className="h-12 bg-gradient-to-r from-red-400/50 to-red-400/50 rounded-xl" />
             </div>
           </div>
         </div>

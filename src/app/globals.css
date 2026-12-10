@@ -3,37 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 248, 250, 252;
-  --background-start-rgb: 7, 7, 9;
-  --background-end-rgb: 16, 16, 20;
+  --foreground-rgb: 10, 10, 12;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 254, 242, 242;
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: #070709;
+  background: #ffffff;
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Ultra-Premium Red & Black Gradients */
+/* Ultra-Premium Red & Black Gradients on Light White */
 .red-gradient {
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 48%, #991B1B 100%);
+  background: linear-gradient(135deg, #DC2626 0%, #B91C1C 55%, #111115 100%);
 }
 
 .red-gradient-text {
-  background: linear-gradient(135deg, #F87171 0%, #EF4444 45%, #DC2626 100%);
+  background: linear-gradient(135deg, #DC2626 0%, #991B1B 60%, #111115 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.obsidian-card {
-  background: linear-gradient(145deg, rgba(24, 24, 30, 0.96) 0%, rgba(12, 12, 16, 0.98) 100%);
-  border: 1px solid rgba(220, 38, 38, 0.22);
+.luxury-light-card {
+  background: #ffffff;
+  border: 1px solid rgba(220, 38, 38, 0.16);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.08);
 }
 
 .red-shimmer {
-  background: linear-gradient(90deg, rgba(220, 38, 38, 0) 0%, rgba(239, 68, 68, 0.35) 50%, rgba(220, 38, 38, 0) 100%);
+  background: linear-gradient(90deg, rgba(254, 226, 226, 0) 0%, rgba(254, 226, 226, 0.7) 50%, rgba(254, 226, 226, 0) 100%);
   background-size: 200% 100%;
   animation: shimmer 3s infinite;
 }
@@ -50,11 +51,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b0f;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3f1519;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 

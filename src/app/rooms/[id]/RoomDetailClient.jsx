@@ -160,7 +160,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
       <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 bg-white">
         <h2 className="text-2xl font-serif font-bold text-gray-900 mb-2">Room Not Found</h2>
         <p className="text-gray-500 mb-6 text-sm">The requested room does not exist or has been updated.</p>
-        <Link href="/rooms" className="px-6 py-2.5 rounded-xl bg-amber-600 text-white font-semibold text-sm">
+        <Link href="/rooms" className="px-6 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm">
           Browse All Rooms
         </Link>
       </div>
@@ -275,7 +275,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
       className={
         isInsideDrawer
           ? 'space-y-4'
-          : 'lg:sticky lg:top-24 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-amber-200/80 shadow-xl space-y-4 sm:space-y-5'
+          : 'lg:sticky lg:top-24 bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 border border-red-200/80 shadow-xl space-y-4 sm:space-y-5'
       }
     >
       {/* Pricing Header (Today's Live IST Rate) */}
@@ -293,11 +293,11 @@ export default function RoomDetailClient({ initialRoom, id }) {
           </div>
         </div>
 
-        <div className="text-right bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
-          <span className="text-[10px] uppercase font-extrabold text-amber-800 tracking-wider block">
+        <div className="text-right bg-red-50 px-3 py-1.5 rounded-xl border border-red-200">
+          <span className="text-[10px] uppercase font-extrabold text-red-800 tracking-wider block">
             Advance Token
           </span>
-          <span className="text-base font-black text-amber-700">₹{todayRate.advancePrice}</span>
+          <span className="text-base font-black text-red-700">₹{todayRate.advancePrice}</span>
         </div>
       </div>
 
@@ -323,7 +323,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
               className={`w-full text-xs p-2.5 rounded-xl border focus:outline-none focus:ring-2 font-medium ${
                 isDateRangeBooked
                   ? 'border-red-300 bg-red-50/40 focus:ring-red-400 text-red-950'
-                  : 'border-gray-200 focus:ring-amber-500 bg-gray-50/50 text-gray-900'
+                  : 'border-gray-200 focus:ring-red-500 bg-gray-50/50 text-gray-900'
               }`}
               required
             />
@@ -340,7 +340,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
               className={`w-full text-xs p-2.5 rounded-xl border focus:outline-none focus:ring-2 font-medium ${
                 isDateRangeBooked
                   ? 'border-red-300 bg-red-50/40 focus:ring-red-400 text-red-950'
-                  : 'border-gray-200 focus:ring-amber-500 bg-gray-50/50 text-gray-900'
+                  : 'border-gray-200 focus:ring-red-500 bg-gray-50/50 text-gray-900'
               }`}
               required
             />
@@ -385,7 +385,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             <select
               value={adults}
               onChange={(e) => setAdults(Number(e.target.value))}
-              className="w-full text-xs p-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-50/50 font-medium"
+              className="w-full text-xs p-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50/50 font-medium"
             >
               {Array.from({ length: maxCapacity }, (_, i) => i + 1).map((num) => (
                 <option key={num} value={num}>
@@ -402,7 +402,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             <select
               value={children}
               onChange={(e) => setChildren(Number(e.target.value))}
-              className="w-full text-xs p-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-amber-500 bg-gray-50/50 font-medium"
+              className="w-full text-xs p-2.5 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-red-500 bg-gray-50/50 font-medium"
             >
               <option value={0}>0 Children</option>
               <option value={1}>1 Child</option>
@@ -414,8 +414,8 @@ export default function RoomDetailClient({ initialRoom, id }) {
 
         {/* Extra Guest Pricing Alert */}
         {extraGuestsCount > 0 && (
-          <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-start gap-1.5">
-            <Info className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+          <div className="p-2.5 rounded-xl bg-red-50 border border-red-200/80 text-[11px] text-red-900 flex items-start gap-1.5">
+            <Info className="w-3.5 h-3.5 text-red-700 shrink-0 mt-0.5" />
             <span>
               {extraGuestsCount} extra {extraGuestsCount === 1 ? 'guest' : 'guests'} added (+₹{extraGuestPrice}/night each).
             </span>
@@ -433,11 +433,11 @@ export default function RoomDetailClient({ initialRoom, id }) {
               onClick={() => setPaymentType('advance')}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                 paymentType === 'advance'
-                  ? 'border-amber-600 bg-amber-50/70 ring-1 ring-amber-500 shadow-xs'
+                  ? 'border-red-600 bg-red-50/70 ring-1 ring-red-500 shadow-xs'
                   : 'border-gray-200 hover:border-gray-300 bg-white'
               }`}
             >
-              <span className="text-[10px] font-bold text-amber-800 uppercase block tracking-wider">
+              <span className="text-[10px] font-bold text-red-800 uppercase block tracking-wider">
                 Advance Token
               </span>
               <span className="text-sm font-black text-gray-900 block mt-0.5">
@@ -451,7 +451,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
               onClick={() => setPaymentType('full')}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                 paymentType === 'full'
-                  ? 'border-amber-600 bg-amber-50/70 ring-1 ring-amber-500 shadow-xs'
+                  ? 'border-red-600 bg-red-50/70 ring-1 ring-red-500 shadow-xs'
                   : 'border-gray-200 hover:border-gray-300 bg-white'
               }`}
             >
@@ -473,7 +473,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             <span>₹{roomBaseTotal}</span>
           </div>
           {stayPricing.hasCustomOrVariedRates && (
-            <div className="pl-2 border-l-2 border-amber-300 space-y-0.5 text-[10px] text-gray-500">
+            <div className="pl-2 border-l-2 border-red-300 space-y-0.5 text-[10px] text-gray-500">
               {stayPricing.nightBreakdown.map((n) => (
                 <div key={n.date} className="flex justify-between">
                   <span>
@@ -486,7 +486,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             </div>
           )}
           {extraGuestTotal > 0 && (
-            <div className="flex justify-between text-amber-800">
+            <div className="flex justify-between text-red-800">
               <span>Extra Guests ({extraGuestsCount} pax):</span>
               <span>+₹{extraGuestTotal}</span>
             </div>
@@ -497,7 +497,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
           </div>
           {paymentType === 'advance' && (
             <>
-              <div className="flex justify-between text-amber-800 font-black text-xs pt-1">
+              <div className="flex justify-between text-red-800 font-black text-xs pt-1">
                 <span>Payable Right Now:</span>
                 <span>₹{totalAdvancePrice}</span>
               </div>
@@ -518,7 +518,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
               className={`w-full py-3.5 px-4 rounded-xl font-black text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
                 isDateRangeBooked
                   ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
-                  : 'bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white shadow-amber-600/20 hover:shadow-lg cursor-pointer active:scale-98'
+                  : 'bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-red-700 text-white shadow-red-600/20 hover:shadow-lg cursor-pointer active:scale-98'
               }`}
             >
               {isDateRangeBooked ? (
@@ -535,7 +535,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             </button>
 
             <p className="text-[11px] text-gray-500 text-center flex items-center justify-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+              <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
               <span>Verified Instant Booking & Official Invoice</span>
             </p>
           </>
@@ -551,7 +551,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
         <div className="mb-3 sm:mb-5">
           <Link
             href="/rooms"
-            className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 hover:text-amber-900 bg-amber-50 px-3 py-1.5 rounded-full border border-amber-200"
+            className="inline-flex items-center gap-1 text-xs font-bold text-red-800 hover:text-red-900 bg-red-50 px-3 py-1.5 rounded-full border border-red-200"
           >
             <ChevronLeft className="w-3.5 h-3.5" /> Back to Accommodations
           </Link>
@@ -563,7 +563,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
           {/* ======================================================== */}
           <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             {/* Compact Photo Carousel */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-200/80 shadow-md">
+            <div className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-red-200/80 shadow-md">
               <div className="relative h-64 sm:h-80 md:h-96 w-full bg-gray-900 group">
                 <Image
                   src={imagesList[selectedImage] || '/rooms/room-1.jpg'}
@@ -577,7 +577,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                 <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10">
                   <span
                     className={`text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1.5 ${
-                      room.isAC !== false ? 'bg-blue-600 text-white' : 'bg-amber-600 text-white'
+                      room.isAC !== false ? 'bg-blue-600 text-white' : 'bg-red-600 text-white'
                     }`}
                   >
                     {room.isAC !== false ? '❄️ AC Room' : '🌀 Non-AC Room'}
@@ -585,7 +585,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                 </div>
 
                 {room.isFeatured && (
-                  <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 bg-yellow-400 text-gray-950 text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1">
+                  <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 bg-red-400 text-gray-950 text-xs font-black px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-gray-950" /> Popular Choice
                   </div>
                 )}
@@ -629,7 +629,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                       onClick={() => setSelectedImage(idx)}
                       className={`relative w-16 h-12 rounded-lg overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                         selectedImage === idx
-                          ? 'border-amber-600 scale-102 shadow-sm ring-1 ring-amber-500'
+                          ? 'border-red-600 scale-102 shadow-sm ring-1 ring-red-500'
                           : 'border-transparent opacity-60 hover:opacity-100'
                       }`}
                     >
@@ -641,28 +641,28 @@ export default function RoomDetailClient({ initialRoom, id }) {
             </div>
 
             {/* Room Title & Key Highlights Card */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-amber-200/80 shadow-xs space-y-4">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-red-200/80 shadow-xs space-y-4">
               {/* Prime Location & Rooftop Darshan Banner */}
-              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border border-amber-200/90 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-red-50 via-red-50 to-red-50 border border-red-200/90 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-2.5">
                   <span className="text-xl">🛕</span>
                   <div>
-                    <p className="font-black text-amber-950 text-xs sm:text-sm">
+                    <p className="font-black text-red-950 text-xs sm:text-sm">
                       Prime Location: Only 100 Meters to Shree Jagannath Temple, Puri!
                     </p>
-                    <p className="text-[11px] text-amber-800">
+                    <p className="text-[11px] text-red-800">
                       Just 2 mins walk • Direct live view of Jagannath Mandir &amp; Patitapabana flag from building rooftop terrace.
                     </p>
                   </div>
                 </div>
-                <span className="bg-amber-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 shadow-xs">
+                <span className="bg-red-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 shadow-xs">
                   100m Walk
                 </span>
               </div>
 
               <div>
-                <div className="flex items-center gap-2 text-xs text-amber-700 font-bold mb-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                <div className="flex items-center gap-2 text-xs text-red-700 font-bold mb-1">
+                  <Star className="w-3.5 h-3.5 fill-red-500 text-red-500" />
                   <span>4.9 / 5 Guest Rating • Verified Stay</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-serif font-black text-gray-900">
@@ -675,7 +675,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                     className={`flex items-center gap-1 font-bold px-2.5 py-1 rounded-lg ${
                       room.isAC !== false
                         ? 'bg-blue-50 text-blue-800 border border-blue-200'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200'
+                        : 'bg-red-50 text-red-800 border border-red-200'
                     }`}
                   >
                     {room.isAC !== false ? '❄️ AC Room' : '🌀 Non-AC Room'}
@@ -688,21 +688,21 @@ export default function RoomDetailClient({ initialRoom, id }) {
                   {hasExtraGuests ? (
                     <>
                       <span className="flex items-center gap-1.5 bg-gray-100 text-gray-800 font-semibold px-2.5 py-1 rounded-lg">
-                        <Users className="w-3.5 h-3.5 text-amber-700" /> Up to {maxCapacity} Guests ({baseGuests} included)
+                        <Users className="w-3.5 h-3.5 text-red-700" /> Up to {maxCapacity} Guests ({baseGuests} included)
                       </span>
                       {extraGuestPrice > 0 && (
-                        <span className="flex items-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-200 font-bold px-2.5 py-1 rounded-lg">
+                        <span className="flex items-center gap-1.5 bg-red-50 text-red-900 border border-red-200 font-bold px-2.5 py-1 rounded-lg">
                           +₹{extraGuestPrice}/night extra guest
                         </span>
                       )}
                     </>
                   ) : (
                     <span className="flex items-center gap-1.5 bg-gray-100 text-gray-800 font-semibold px-2.5 py-1 rounded-lg">
-                      <Users className="w-3.5 h-3.5 text-amber-700" /> {baseGuests} Guests
+                      <Users className="w-3.5 h-3.5 text-red-700" /> {baseGuests} Guests
                     </span>
                   )}
                   <span className="flex items-center gap-1.5 bg-gray-100 text-gray-800 font-semibold px-2.5 py-1 rounded-lg">
-                    <Bed className="w-3.5 h-3.5 text-amber-700" /> {room.bedType}
+                    <Bed className="w-3.5 h-3.5 text-red-700" /> {room.bedType}
                   </span>
                 </div>
               </div>
@@ -726,7 +726,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                         key={i}
                         className="flex items-center gap-2 text-gray-700 bg-gray-50/80 px-2.5 py-1.5 rounded-lg border border-gray-100"
                       >
-                        <CheckCircle2 className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-red-600 shrink-0" />
                         <span className="truncate">{item}</span>
                       </div>
                     ))}
@@ -737,25 +737,25 @@ export default function RoomDetailClient({ initialRoom, id }) {
               </div>
 
               {/* Check-in & House Policy (Compact) */}
-              <div className="pt-3 border-t border-gray-100 bg-amber-50/70 p-3.5 rounded-xl border border-amber-200/80 flex items-start gap-2.5 text-xs text-amber-950">
-                <Clock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <div className="pt-3 border-t border-gray-100 bg-red-50/70 p-3.5 rounded-xl border border-red-200/80 flex items-start gap-2.5 text-xs text-red-950">
+                <Clock className="w-4 h-4 text-red-700 shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
                   <p className="font-bold">Check-In: 9:00 AM • Check-Out: 8:00 AM</p>
-                  <p className="text-amber-800 text-[11px]">
+                  <p className="text-red-800 text-[11px]">
                     Valid Govt ID required at check-in. If paying token advance, remainder can be cleared via UPI or Cash upon arrival.
                   </p>
                 </div>
               </div>
 
               {/* Mobile Quick Action Banner to Open Drawer */}
-              <div className="lg:hidden p-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-white shadow-md text-center space-y-2">
+              <div className="lg:hidden p-4 rounded-2xl bg-gradient-to-r from-red-500 via-red-600 to-red-500 text-white shadow-md text-center space-y-2">
                 <span className="text-[10px] uppercase tracking-widest font-extrabold opacity-90 block">
                   Reserve This Room
                 </span>
                 <h3 className="text-base font-black font-serif">
                   Book {room.name}
                 </h3>
-                <p className="text-xs text-amber-100 font-medium">
+                <p className="text-xs text-red-100 font-medium">
                   Small token advance ₹{todayRate.advancePrice} • Live rooftop Mandir view
                 </p>
                 <button
@@ -764,7 +764,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                   className="w-full py-3 rounded-xl bg-slate-950 hover:bg-slate-900 text-white font-bold text-xs shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2 cursor-pointer mt-1"
                 >
                   <span>Select Dates & Reserve Room</span>
-                  <ArrowRight className="w-4 h-4 text-amber-400" />
+                  <ArrowRight className="w-4 h-4 text-red-400" />
                 </button>
               </div>
             </div>
@@ -772,10 +772,10 @@ export default function RoomDetailClient({ initialRoom, id }) {
             {/* ============================================================ */}
             {/* LIVE ROOM AVAILABILITY CALENDAR                             */}
             {/* ============================================================ */}
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-amber-200/80 shadow-xs space-y-4">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-7 border border-red-200/80 shadow-xs space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">
+                  <div className="p-2 rounded-xl bg-red-50 text-red-700 border border-red-200">
                     <CalendarDays className="w-4 h-4" />
                   </div>
                   <div>
@@ -831,8 +831,8 @@ export default function RoomDetailClient({ initialRoom, id }) {
                   <span className="font-black text-red-600">Already Booked</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-md bg-amber-400 shadow-2xs"></span>
-                  <span className="font-black text-amber-900">Your Dates</span>
+                  <span className="w-3 h-3 rounded-md bg-red-400 shadow-2xs"></span>
+                  <span className="font-black text-red-900">Your Dates</span>
                 </div>
               </div>
 
@@ -871,7 +871,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
                         } else if (isBooked) {
                           cellStyle = 'bg-red-500 text-white font-black shadow-xs ring-1 ring-red-400 cursor-not-allowed';
                         } else if (isSelected) {
-                          cellStyle = 'bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 font-black ring-2 ring-amber-500 shadow-sm';
+                          cellStyle = 'bg-gradient-to-br from-red-400 to-red-500 text-slate-950 font-black ring-2 ring-red-500 shadow-sm';
                         }
 
                         return (
@@ -934,7 +934,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
         <div className="pt-3 pb-2.5 px-4 border-b border-gray-100 flex items-center justify-between relative shrink-0 bg-slate-50/90 rounded-t-3xl">
           <div className="w-12 h-1 bg-slate-300 rounded-full mx-auto absolute left-1/2 -translate-x-1/2 top-2" />
           <div className="pt-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-red-800 bg-red-100/80 px-2 py-0.5 rounded-md">
               Select Dates & Plan
             </span>
             <h3 className="text-sm font-black text-slate-900 mt-0.5 truncate max-w-[220px]">
@@ -964,12 +964,12 @@ export default function RoomDetailClient({ initialRoom, id }) {
                 {paymentType === 'advance' ? 'Token Advance Payable Now' : 'Total Full Payment'}
               </span>
               <div className="flex items-baseline gap-1">
-                <span className="text-xl font-black text-amber-600">₹{payableAmount}</span>
+                <span className="text-xl font-black text-red-600">₹{payableAmount}</span>
                 <span className="text-[10px] text-slate-500 font-medium">({nights}N • {totalGuests} Guests)</span>
               </div>
             </div>
             {paymentType === 'advance' && (
-              <span className="text-[10px] text-slate-600 bg-amber-50 border border-amber-200/80 px-2 py-1 rounded-md font-semibold">
+              <span className="text-[10px] text-slate-600 bg-red-50 border border-red-200/80 px-2 py-1 rounded-md font-semibold">
                 Hotel Due: ₹{balanceDue}
               </span>
             )}
@@ -982,7 +982,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
             className={`w-full py-3.5 px-4 rounded-xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 ${
               isDateRangeBooked
                 ? 'bg-slate-300 text-slate-500 cursor-not-allowed shadow-none'
-                : 'bg-gradient-to-r from-amber-600 via-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white shadow-amber-600/25 active:scale-98 cursor-pointer'
+                : 'bg-gradient-to-r from-red-600 via-red-600 to-red-600 hover:from-red-700 hover:to-red-700 text-white shadow-red-600/25 active:scale-98 cursor-pointer'
             }`}
           >
             {isDateRangeBooked ? (
@@ -999,7 +999,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
           </button>
 
           <p className="text-[10px] text-slate-400 text-center flex items-center justify-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+            <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
             <span>Verified Instant Booking & Official Invoice</span>
           </p>
         </div>
@@ -1008,7 +1008,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
       {/* ============================================================ */}
       {/* MOBILE STICKY BOTTOM BAR (QUICK APP-LIKE ACTION) - SOLID OPAQUE */}
       {/* ============================================================ */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-amber-200/90 px-4 py-3 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] z-40 flex items-center justify-between safe-area-bottom">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-red-200/90 px-4 py-3 shadow-[0_-6px_25px_rgba(0,0,0,0.12)] z-40 flex items-center justify-between safe-area-bottom">
         <div className="bg-white">
           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block">
             {paymentType === 'advance' ? 'Advance Token' : 'Total Fare'}
@@ -1022,7 +1022,7 @@ export default function RoomDetailClient({ initialRoom, id }) {
         <button
           type="button"
           onClick={() => setIsMobileDrawerOpen(true)}
-          className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-black text-xs shadow-md transition-transform active:scale-95 flex items-center gap-1.5 cursor-pointer"
+          className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-red-700 text-white font-black text-xs shadow-md transition-transform active:scale-95 flex items-center gap-1.5 cursor-pointer"
         >
           <span>Reserve Room</span>
           <ArrowRight className="w-3.5 h-3.5" />

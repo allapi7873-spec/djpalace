@@ -110,7 +110,7 @@ export default function CustomerDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 gap-3">
-        <div className="w-10 h-10 border-3 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-3 border-red-600 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">Loading RS Guest Portal...</p>
       </div>
     );
@@ -135,16 +135,16 @@ export default function CustomerDashboardPage() {
         {/* ============================================================ */}
         {/* 1. TOP HEADER / APP HERO BAR */}
         {/* ============================================================ */}
-        <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-amber-500/30 shadow-xl relative overflow-hidden">
+        <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-red-500/30 shadow-xl relative overflow-hidden">
           {/* Subtle Golden Glow Accents */}
-          <div className="absolute top-0 right-0 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-amber-600/10 rounded-full blur-2xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-72 h-72 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-red-600/10 rounded-full blur-2xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             {/* User Profile Info */}
             <div className="flex items-center gap-3.5 sm:gap-4">
               <div className="relative">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 text-slate-950 flex items-center justify-center text-xl sm:text-2xl font-black shadow-lg shadow-amber-500/30 ring-2 ring-amber-300/60">
+                <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-red-400 via-red-500 to-red-600 text-slate-950 flex items-center justify-center text-xl sm:text-2xl font-black shadow-lg shadow-red-500/30 ring-2 ring-red-300/60">
                   {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                 </div>
                 <div className="absolute -bottom-1 -right-1 bg-emerald-500 text-white p-0.5 rounded-full ring-2 ring-slate-950 shadow-xs" title="Verified Account">
@@ -154,7 +154,7 @@ export default function CustomerDashboardPage() {
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-400/30 px-2 py-0.5 rounded-md">
+                  <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-400/30 px-2 py-0.5 rounded-md">
                     Verified Guest
                   </span>
                   <span className="hidden sm:inline-flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
@@ -180,13 +180,13 @@ export default function CustomerDashboardPage() {
                 className="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold flex items-center gap-1.5 border border-white/10 active:scale-95 transition-all cursor-pointer"
                 title="Refresh Bookings"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-amber-400' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-red-400' : ''}`} />
                 <span className="hidden sm:inline">Refresh</span>
               </button>
 
               <Link
                 href="/rooms"
-                className="px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-md shadow-amber-500/30 active:scale-95 transition-all cursor-pointer"
+                className="px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-400 hover:to-red-400 text-slate-950 text-xs font-black flex items-center gap-1.5 shadow-md shadow-red-500/30 active:scale-95 transition-all cursor-pointer"
               >
                 <BedDouble className="w-3.5 h-3.5" />
                 <span>Book Room</span>
@@ -225,10 +225,10 @@ export default function CustomerDashboardPage() {
             </div>
 
             <div className="bg-white/5 rounded-xl p-2.5 sm:p-3 border border-white/5">
-              <span className="text-[9px] sm:text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
+              <span className="text-[9px] sm:text-[10px] font-bold text-red-400 uppercase tracking-wider block">
                 Total UPI Paid
               </span>
-              <span className="text-base sm:text-2xl font-black text-amber-400 mt-0.5 block truncate">
+              <span className="text-base sm:text-2xl font-black text-red-400 mt-0.5 block truncate">
                 ₹{totalPaid}
               </span>
             </div>
@@ -246,9 +246,9 @@ export default function CustomerDashboardPage() {
           <div className="lg:col-span-4 space-y-4">
 
             {/* Quick 1-Tap Front Desk & WhatsApp Hotline */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-2xs space-y-3">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-red-200/80 shadow-2xs space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-red-800 bg-red-100 px-2 py-0.5 rounded-md">
                   Guest Concierge 24/7
                 </span>
                 <span className="text-[10px] font-bold text-emerald-700 flex items-center gap-1">
@@ -281,25 +281,25 @@ export default function CustomerDashboardPage() {
                   href="tel:+917008048190"
                   className="px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-all"
                 >
-                  <Phone className="w-3.5 h-3.5 text-amber-400" />
+                  <Phone className="w-3.5 h-3.5 text-red-400" />
                   <span>Call Desk</span>
                 </a>
               </div>
             </div>
 
             {/* Homestay Highlights & Timings Card */}
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 shadow-2xs space-y-3">
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-red-200/80 shadow-2xs space-y-3">
               <h4 className="text-xs font-black uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
-                <Compass className="w-3.5 h-3.5 text-amber-600" />
+                <Compass className="w-3.5 h-3.5 text-red-600" />
                 <span>Puri Homestay Guide</span>
               </h4>
 
               <div className="space-y-2 text-xs text-slate-700">
-                <div className="flex items-start gap-2 bg-amber-50/70 p-2.5 rounded-xl border border-amber-100">
+                <div className="flex items-start gap-2 bg-red-50/70 p-2.5 rounded-xl border border-red-100">
                   <span className="text-base shrink-0">🛕</span>
                   <div>
-                    <strong className="block text-[11px] text-amber-950 font-bold">100m to Shree Jagannath Temple</strong>
-                    <span className="text-[10px] text-amber-800 leading-tight block">
+                    <strong className="block text-[11px] text-red-950 font-bold">100m to Shree Jagannath Temple</strong>
+                    <span className="text-[10px] text-red-800 leading-tight block">
                       Light House Baliapanda Road, Near Kriyayogo Asram. Walk to temple in 2 minutes.
                     </span>
                   </div>
@@ -330,11 +330,11 @@ export default function CustomerDashboardPage() {
                 href="https://www.google.com/maps/search/?api=1&query=Hotel+DJ+Palace+Light+House+Baliapanda+Road+Near+Kriyayogo+Asram+Puri+752001"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="w-full py-2 px-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-900 border border-red-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
-                <MapPin className="w-3.5 h-3.5 text-amber-700" />
+                <MapPin className="w-3.5 h-3.5 text-red-700" />
                 <span>Open Google Maps Navigation</span>
-                <ExternalLink className="w-3 h-3 text-amber-600" />
+                <ExternalLink className="w-3 h-3 text-red-600" />
               </a>
             </div>
           </div>
@@ -345,7 +345,7 @@ export default function CustomerDashboardPage() {
           <div className="lg:col-span-8 space-y-3 sm:space-y-4">
 
             {/* Segmented Filter Control */}
-            <div className="bg-white p-1.5 rounded-2xl border border-amber-200/80 shadow-2xs flex items-center justify-between gap-1 text-xs">
+            <div className="bg-white p-1.5 rounded-2xl border border-red-200/80 shadow-2xs flex items-center justify-between gap-1 text-xs">
               <div className="flex items-center gap-1 flex-1">
                 <button
                   type="button"
@@ -376,7 +376,7 @@ export default function CustomerDashboardPage() {
                   onClick={() => setFilterStatus('pending')}
                   className={`flex-1 py-1.5 sm:py-2 rounded-xl text-center font-bold text-[11px] sm:text-xs transition-all cursor-pointer ${
                     filterStatus === 'pending'
-                      ? 'bg-amber-600 text-white shadow-xs'
+                      ? 'bg-red-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
@@ -388,7 +388,7 @@ export default function CustomerDashboardPage() {
             {/* Bookings List Container */}
             {filteredBookings.length === 0 ? (
               <div className="bg-white rounded-2xl sm:rounded-3xl p-8 sm:p-12 text-center border border-dashed border-slate-300 space-y-3.5 shadow-2xs">
-                <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center">
+                <div className="w-12 h-12 rounded-2xl bg-red-50 text-red-600 mx-auto flex items-center justify-center">
                   <Calendar className="w-6 h-6" />
                 </div>
                 <h3 className="text-base sm:text-lg font-serif font-black text-slate-900">
@@ -405,7 +405,7 @@ export default function CustomerDashboardPage() {
                 </p>
                 <Link
                   href="/rooms"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 via-amber-600 to-yellow-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-red-600 text-white font-bold text-xs shadow-md active:scale-95 transition-all cursor-pointer"
                 >
                   <BedDouble className="w-4 h-4" />
                   <span>Browse Available Rooms</span>
@@ -425,12 +425,12 @@ export default function CustomerDashboardPage() {
                   return (
                     <div
                       key={b._id}
-                      className="bg-white rounded-2xl sm:rounded-3xl border border-amber-200/90 shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col"
+                      className="bg-white rounded-2xl sm:rounded-3xl border border-red-200/90 shadow-2xs hover:shadow-md transition-all overflow-hidden flex flex-col"
                     >
                       {/* Top Bar: Booking ID & Status Pill */}
                       <div className="bg-slate-900 text-white px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2 min-w-0">
-                          <span className="font-mono font-black text-amber-400 text-xs sm:text-sm tracking-wide truncate">
+                          <span className="font-mono font-black text-red-400 text-xs sm:text-sm tracking-wide truncate">
                             #{b.bookingId}
                           </span>
                           <button
@@ -456,8 +456,8 @@ export default function CustomerDashboardPage() {
                             </span>
                           )}
                           {isPending && (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-black bg-red-500/20 text-red-400 border border-red-500/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-ping"></span>
                               VERIFYING
                             </span>
                           )}
@@ -478,7 +478,7 @@ export default function CustomerDashboardPage() {
                             <h3 className="text-base sm:text-lg font-serif font-black text-slate-900">
                               {b.roomName}
                             </h3>
-                            <div className="flex items-center gap-1.5 text-[10px] text-amber-900 font-semibold mt-0.5">
+                            <div className="flex items-center gap-1.5 text-[10px] text-red-900 font-semibold mt-0.5">
                               <span>🛕 100m to Shree Jagannath Temple</span>
                               <span>•</span>
                               <span>🚩 Rooftop View</span>
@@ -507,7 +507,7 @@ export default function CustomerDashboardPage() {
 
                           {/* Center Duration Divider */}
                           <div className="flex flex-col items-center justify-center shrink-0 px-2 text-center">
-                            <span className="text-[10px] sm:text-xs font-black text-amber-800 bg-amber-100/90 px-2 py-0.5 rounded-full border border-amber-200/60">
+                            <span className="text-[10px] sm:text-xs font-black text-red-800 bg-red-100/90 px-2 py-0.5 rounded-full border border-red-200/60">
                               {b.nights} Night{b.nights > 1 ? 's' : ''}
                             </span>
                             <span className="text-[9px] text-slate-400 mt-0.5">
@@ -531,7 +531,7 @@ export default function CustomerDashboardPage() {
 
                         {/* Payment Breakdown Cards */}
                         <div className="grid grid-cols-3 gap-2 text-center">
-                          <div className="bg-amber-50/60 p-2 sm:p-2.5 rounded-xl border border-amber-200/60">
+                          <div className="bg-red-50/60 p-2 sm:p-2.5 rounded-xl border border-red-200/60">
                             <span className="text-[9px] sm:text-[10px] text-slate-500 uppercase font-bold block">
                               Total Fare
                             </span>
@@ -562,7 +562,7 @@ export default function CustomerDashboardPage() {
                         {/* UPI Transaction ID / UTR Card */}
                         <div className="bg-slate-950 text-white rounded-xl p-2.5 sm:p-3 flex items-center justify-between gap-2 text-xs">
                           <div className="min-w-0">
-                            <span className="text-[9px] font-bold text-amber-400 uppercase tracking-wider block">
+                            <span className="text-[9px] font-bold text-red-400 uppercase tracking-wider block">
                               Your UPI Transaction ID / UTR
                             </span>
                             <span className="font-mono text-xs sm:text-sm font-black text-white tracking-wider truncate block mt-0.5">
@@ -579,7 +579,7 @@ export default function CustomerDashboardPage() {
                               <span className="text-emerald-400">✓ Copied</span>
                             ) : (
                               <>
-                                <Copy className="w-3 h-3 text-amber-400" />
+                                <Copy className="w-3 h-3 text-red-400" />
                                 <span>Copy</span>
                               </>
                             )}
@@ -593,7 +593,7 @@ export default function CustomerDashboardPage() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedBookingForInvoice(b)}
-                                className="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-amber-600 via-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-black text-xs sm:text-sm shadow-md shadow-amber-600/20 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
+                                className="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-gradient-to-r from-red-600 via-red-600 to-red-600 hover:from-red-700 hover:to-red-700 text-white font-black text-xs sm:text-sm shadow-md shadow-red-600/20 flex items-center justify-center gap-2 active:scale-95 transition-all cursor-pointer"
                               >
                                 <FileText className="w-4 h-4" />
                                 <span>View & Download Official Invoice (PDF)</span>
@@ -603,12 +603,12 @@ export default function CustomerDashboardPage() {
                               </span>
                             </div>
                           ) : (
-                            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/90 space-y-2">
-                              <div className="flex items-start gap-2 text-amber-900">
-                                <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+                            <div className="p-3 rounded-xl bg-red-50 border border-red-200/90 space-y-2">
+                              <div className="flex items-start gap-2 text-red-900">
+                                <Clock className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                                 <div className="text-xs">
                                   <strong className="block font-bold">UPI Verification in Progress</strong>
-                                  <p className="text-[11px] text-amber-800 leading-tight mt-0.5">
+                                  <p className="text-[11px] text-red-800 leading-tight mt-0.5">
                                     Our manager verifies UTR against bank statement (usually 2-5 minutes). Once confirmed, your official printable invoice unlocks here instantly.
                                   </p>
                                 </div>

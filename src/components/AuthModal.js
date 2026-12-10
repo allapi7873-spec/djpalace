@@ -88,7 +88,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-md w-full border border-amber-200 shadow-2xl p-6 sm:p-8 space-y-5 relative">
+      <div className="bg-white rounded-3xl max-w-md w-full border border-red-200 shadow-2xl p-6 sm:p-8 space-y-5 relative">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -101,7 +101,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
 
         {/* Header with Logo */}
         <div className="text-center">
-          <div className="relative w-12 h-12 mx-auto mb-2 rounded-2xl bg-[#09090C] border border-red-600/60 p-1 overflow-hidden shadow-sm">
+          <div className="relative w-12 h-12 mx-auto mb-2 rounded-2xl bg-white border border-red-200 p-1 overflow-hidden shadow-sm">
             <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
           </div>
           <h2 className="text-xl sm:text-2xl font-serif font-black text-gray-900">
@@ -166,7 +166,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                   placeholder="name@example.com"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none"
+                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none"
                 />
                 <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
               </div>
@@ -181,7 +181,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                   placeholder="••••••••"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none"
+                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none"
                 />
                 <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
               </div>
@@ -190,7 +190,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-bold text-xs shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-red-700 text-white font-bold text-xs shadow-md shadow-red-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
             >
               {loading ? <span>Signing In...</span> : <span>Sign In & Continue Booking</span>}
             </button>
@@ -209,7 +209,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                   placeholder="Rahul Sharma"
                   value={signupName}
                   onChange={(e) => setSignupName(e.target.value)}
-                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none"
+                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none"
                 />
                 <User className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
               </div>
@@ -225,7 +225,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                     placeholder="9876543210"
                     value={signupPhone}
                     onChange={(e) => setSignupPhone(e.target.value)}
-                    className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none font-mono"
+                    className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none font-mono"
                   />
                   <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
                 </div>
@@ -240,7 +240,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                     placeholder="name@email.com"
                     value={signupEmail}
                     onChange={(e) => setSignupEmail(e.target.value)}
-                    className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none"
+                    className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none"
                   />
                   <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
                 </div>
@@ -257,7 +257,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
                   placeholder="Min 6 characters"
                   value={signupPassword}
                   onChange={(e) => setSignupPassword(e.target.value)}
-                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-amber-500 focus:outline-none"
+                  className="w-full text-xs p-2.5 pl-9 bg-gray-50 border border-gray-200 rounded-xl focus:border-red-500 focus:outline-none"
                 />
                 <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
               </div>
@@ -266,7 +266,7 @@ export default function AuthModal({ isOpen, onClose, onSuccess }) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-bold text-xs shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-red-700 text-white font-bold text-xs shadow-md shadow-red-500/20 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
             >
               {loading ? <span>Creating Account...</span> : <span>Create Account & Continue Booking</span>}
             </button>

@@ -53,10 +53,9 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="bg-[#070709] text-zinc-100">
-      {/* 1. ULTRA-PREMIUM RED & BLACK HERO SECTION */}
-      <section className="relative min-h-[78vh] sm:min-h-[72vh] lg:min-h-[78vh] flex flex-col justify-end overflow-hidden bg-[#050507] text-white border-b border-red-900/40">
-        {/* Background Room Visual + Deep Obsidian & Crimson Vignette */}
+    <div className="bg-white text-gray-950">
+      {/* 1. HERO SECTION (Crystal Clear PC & Mobile Hero Backgrounds) */}
+      <section className="relative min-h-[75vh] sm:min-h-[68vh] lg:min-h-[74vh] flex flex-col justify-end overflow-hidden bg-black text-white">
         <div className="absolute inset-0 z-0">
           <div className="block sm:hidden relative w-full h-full">
             <Image
@@ -78,47 +77,27 @@ export default async function HomePage() {
               sizes="100vw"
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/45 via-45% to-black/20" />
-          <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 via-40% to-transparent" />
         </div>
 
-        {/* Hero Foreground Content */}
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-14 pt-20 text-center w-full">
-          {/* Location Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/75 border border-red-500/50 backdrop-blur-md text-red-300 text-[11px] sm:text-xs font-bold mb-4 shadow-[0_0_25px_rgba(220,38,38,0.25)]">
-            <MapPin className="w-3.5 h-3.5 text-red-500 shrink-0" />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-7 sm:pb-12 text-center w-full">
+          <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/95 border border-red-500 text-black text-[11px] sm:text-xs font-bold mb-3 shadow-lg">
+            <MapPin className="w-3.5 h-3.5 text-red-600 shrink-0" />
             <span>{BRAND.address}</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)] mb-4 leading-tight">
-            HOTEL <span className="red-gradient-text">DJ PALACE</span>
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-black tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)] mb-3">
+            HOTEL <span className="text-red-500">DJ PALACE</span>
           </h1>
 
-          <p className="text-sm sm:text-lg text-zinc-300 max-w-2xl mx-auto mb-6 font-medium">
-            Ultra-Premium Stay in Puri featuring{' '}
-            <span className="text-white font-bold">Suite Rooms</span>,{' '}
-            <span className="text-white font-bold">Super Deluxe Rooms</span> &amp;{' '}
-            <span className="text-white font-bold">Deluxe Rooms</span> with{' '}
-            <span className="text-red-400 font-bold">24x7 Free WiFi</span>.
+          <p className="text-xs sm:text-base text-gray-100 max-w-2xl mx-auto mb-5 font-medium drop-shadow">
+            Suite Rooms • Deluxe Rooms • Super Deluxe Rooms • 24x7 Free WiFi
           </p>
 
-          {/* Highlight Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mb-7">
-            {BRAND.highlights.map((item) => (
-              <span
-                key={item}
-                className="px-3 py-1 rounded-full bg-zinc-900/90 border border-red-800/40 text-zinc-200 text-[11px] font-semibold backdrop-blur-sm"
-              >
-                {item}
-              </span>
-            ))}
-          </div>
-
-          {/* Primary CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-4">
             <Link
               href="/rooms"
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-red-600 via-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 shadow-[0_10px_30px_rgba(220,38,38,0.45)] hover:scale-105 transition-all"
+              className="inline-flex items-center justify-center gap-1.5 px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-gray-900 shadow-xl border border-red-400/40 hover:scale-105 transition-all"
             >
               <Calendar className="w-4 h-4" />
               <span>Explore Rooms &amp; Book</span>
@@ -126,111 +105,109 @@ export default async function HomePage() {
 
             <a
               href={BRAND.primaryPhoneHref}
-              className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-black/70 hover:bg-zinc-900 border border-red-500/40 backdrop-blur-md transition-all shadow-lg"
+              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-6 py-2.5 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold text-black bg-white hover:bg-red-50 border border-red-200 transition-all shadow-lg"
             >
-              <Phone className="w-4 h-4 text-red-400" />
-              <span>Call {BRAND.primaryPhone}</span>
+              <Phone className="w-4 h-4 text-red-600" />
+              <span>{BRAND.primaryPhone}</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* 2. BESPOKE RED & BLACK LUXURY BENTO EXPERIENCE */}
-      <section className="py-20 sm:py-24 bg-[#070709] relative overflow-hidden">
-        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-10 -right-48 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl pointer-events-none" />
+      {/* 2. LIGHT WHITE LUXURY BENTO EXPERIENCE (RED & BLACK ACCENTS) */}
+      <section className="py-20 sm:py-24 bg-gradient-to-b from-white via-red-50/30 to-white relative overflow-hidden">
+        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 -right-48 w-96 h-96 bg-red-600/5 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/60 border border-red-700/50 text-red-300 text-xs font-black uppercase tracking-widest shadow-sm">
-                <Sparkles className="w-3.5 h-3.5 text-red-400" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-black uppercase tracking-widest shadow-2xs">
+                <Sparkles className="w-3.5 h-3.5 text-red-600" />
                 <span>The DJ Palace Signature</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl font-serif font-black text-white mt-4 tracking-tight leading-tight">
-                Crafted For Luxury, Comfort &amp; Coastal Serenity
+              <h2 className="text-3xl sm:text-5xl font-serif font-black text-black mt-4 tracking-tight leading-tight">
+                Crafted For <span className="text-red-600">Luxury</span>, Comfort &amp; Coastal Serenity
               </h2>
             </div>
-            <p className="text-zinc-400 text-sm sm:text-base max-w-md leading-relaxed border-l-2 border-red-600 pl-4 py-1">
+            <p className="text-gray-700 text-sm sm:text-base max-w-md leading-relaxed border-l-2 border-red-600 pl-4 py-1">
               Located on Light House Baliapanda Road near Kriyayogo Asram, Puri — offering refined rooms, 24x7 Free WiFi, and seamless direct reservations.
             </p>
           </div>
 
-          {/* Bento Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Card 01: Prime Address */}
-            <div className="lg:col-span-7 bg-gradient-to-br from-[#121218] via-[#0c0c10] to-red-950/50 text-white rounded-[2rem] p-8 sm:p-10 border border-red-800/40 shadow-obsidian relative overflow-hidden flex flex-col justify-between group">
-              <div className="absolute -top-24 -right-24 w-72 h-72 bg-red-600/15 rounded-full blur-3xl group-hover:bg-red-600/25 transition-all duration-700" />
-              <span className="absolute top-6 right-8 text-7xl sm:text-8xl font-serif font-black text-white/[0.04] select-none pointer-events-none">
+            <div className="lg:col-span-7 bg-white rounded-[2rem] p-8 sm:p-10 border-2 border-red-100 shadow-lg relative overflow-hidden flex flex-col justify-between group hover:border-red-500 transition-all">
+              <span className="absolute top-6 right-8 text-7xl sm:text-8xl font-serif font-black text-red-600/[0.06] select-none pointer-events-none">
                 01
               </span>
 
               <div className="relative z-10 space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold">
-                  <MapPin className="w-3.5 h-3.5 text-red-400" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+                  <MapPin className="w-3.5 h-3.5 text-red-600" />
                   <span>Prime Puri Location</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold leading-snug">
-                  Light House Baliapanda Road, Near Kriyayogo Asram
+                <h3 className="text-2xl sm:text-3xl font-serif font-black text-black leading-snug">
+                  Light House Baliapanda Road, <span className="text-red-600">Near Kriyayogo Asram</span>
                 </h3>
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl">
                   Stay at the heart of Puri&apos;s peaceful coastal belt (PIN: 752001) with quick access to Puri Beach, Light House, and major city attractions.
                 </p>
               </div>
 
-              <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center gap-4 sm:gap-8 text-xs font-bold text-red-300">
+              <div className="relative z-10 mt-8 pt-6 border-t border-red-100 flex flex-wrap items-center gap-4 sm:gap-8 text-xs font-bold text-black">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-red-500" /> Puri - 752001
+                  <CheckCircle2 className="w-4 h-4 text-red-600" /> Puri - 752001
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-red-500" /> Near Kriyayogo Asram
+                  <CheckCircle2 className="w-4 h-4 text-red-600" /> Near Kriyayogo Asram
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-red-500" /> 24/7 Front Desk
+                  <CheckCircle2 className="w-4 h-4 text-red-600" /> 24/7 Front Desk
                 </span>
               </div>
             </div>
 
             {/* Card 02: Room Categories */}
-            <div className="lg:col-span-5 obsidian-card rounded-[2rem] p-8 sm:p-10 shadow-obsidian flex flex-col justify-between relative overflow-hidden group hover:border-red-600/60 transition-all">
-              <span className="absolute top-6 right-8 text-7xl font-serif font-black text-white/[0.04] select-none pointer-events-none">
+            <div className="lg:col-span-5 bg-white rounded-[2rem] p-8 sm:p-10 border border-gray-200 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-red-500 transition-all">
+              <span className="absolute top-6 right-8 text-7xl font-serif font-black text-black/[0.04] select-none pointer-events-none">
                 02
               </span>
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 to-rose-800 flex items-center justify-center shadow-lg shadow-red-900/50">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-600 to-black flex items-center justify-center shadow-md">
                   <BedDouble className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="text-2xl font-serif font-black text-white">
-                  Suite, Deluxe &amp; Super Deluxe
+                <h3 className="text-2xl font-serif font-black text-black">
+                  Suite, <span className="text-red-600">Deluxe</span> &amp; Super Deluxe
                 </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">
+                <p className="text-gray-600 text-sm leading-relaxed">
                   Choose from elegantly furnished Suite Rooms, Super Deluxe Rooms, and Deluxe Rooms designed for solo travelers, couples, and families.
                 </p>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs font-bold text-zinc-300">
-                <span className="flex items-center gap-1.5 text-red-400">
+              <div className="mt-8 pt-5 border-t border-gray-100 flex items-center justify-between text-xs font-bold">
+                <span className="flex items-center gap-1.5 text-red-600">
                   <Sparkles className="w-4 h-4" /> AC &amp; Attached Bath
                 </span>
-                <Link href="/rooms" className="text-white hover:text-red-400 transition-colors">
+                <Link href="/rooms" className="text-black hover:text-red-600 transition-colors">
                   Explore Rooms →
                 </Link>
               </div>
             </div>
 
-            {/* Card 03: 24x7 Free WiFi & Amenities */}
-            <div className="lg:col-span-5 obsidian-card rounded-[2rem] p-8 sm:p-10 shadow-obsidian flex flex-col justify-between relative overflow-hidden group hover:border-red-600/60 transition-all">
-              <span className="absolute top-6 right-8 text-7xl font-serif font-black text-white/[0.04] select-none pointer-events-none">
+            {/* Card 03: 24x7 Free WiFi */}
+            <div className="lg:col-span-5 bg-white rounded-[2rem] p-8 sm:p-10 border border-gray-200 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-red-500 transition-all">
+              <span className="absolute top-6 right-8 text-7xl font-serif font-black text-black/[0.04] select-none pointer-events-none">
                 03
               </span>
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-zinc-900 border border-red-600/50 flex items-center justify-center shadow-lg">
-                  <Wifi className="w-7 h-7 text-red-500" />
+                <div className="w-14 h-14 rounded-2xl bg-red-50 border border-red-200 flex items-center justify-center shadow-xs">
+                  <Wifi className="w-7 h-7 text-red-600" />
                 </div>
-                <h3 className="text-2xl font-serif font-black text-white">
-                  24x7 Free High-Speed WiFi
+                <h3 className="text-2xl font-serif font-black text-black">
+                  <span className="text-red-600">24x7 Free</span> High-Speed WiFi
                 </h3>
-                <p className="text-zinc-400 text-sm leading-relaxed">
+                <p className="text-gray-600 text-sm leading-relaxed">
                   Stay connected around the clock with complimentary 24x7 Free WiFi, uninterrupted power backup, 24/7 hot water geyser, and Smart LED TVs.
                 </p>
               </div>
@@ -239,7 +216,7 @@ export default async function HomePage() {
                 {['24x7 Free WiFi', '24/7 Hot Water', 'Power Backup', 'Room Service'].map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1.5 rounded-full bg-red-950/50 border border-red-800/40 text-red-200 text-xs font-bold"
+                    className="px-3 py-1.5 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold"
                   >
                     {tag}
                   </span>
@@ -248,19 +225,19 @@ export default async function HomePage() {
             </div>
 
             {/* Card 04: Direct Reservation & Support */}
-            <div className="lg:col-span-7 bg-gradient-to-r from-[#14141b] via-[#190c0f] to-[#121218] rounded-[2rem] p-8 sm:p-10 border border-red-800/40 shadow-obsidian flex flex-col justify-between relative overflow-hidden group">
-              <span className="absolute top-6 right-8 text-7xl sm:text-8xl font-serif font-black text-white/[0.04] select-none pointer-events-none">
+            <div className="lg:col-span-7 bg-white rounded-[2rem] p-8 sm:p-10 border-2 border-red-100 shadow-lg flex flex-col justify-between relative overflow-hidden group hover:border-red-500 transition-all">
+              <span className="absolute top-6 right-8 text-7xl sm:text-8xl font-serif font-black text-red-600/[0.06] select-none pointer-events-none">
                 04
               </span>
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-bold shadow-sm">
-                  <ShieldCheck className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black text-white text-xs font-bold shadow-xs">
+                  <ShieldCheck className="w-3.5 h-3.5 text-red-500" />
                   <span>Direct Hotel Reservation Desk</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-serif font-black text-white leading-snug">
-                  Instant Online Booking &amp; 24/7 Phone Support
+                <h3 className="text-2xl sm:text-3xl font-serif font-black text-black leading-snug">
+                  Instant Online Booking &amp; <span className="text-red-600">24/7 Phone Support</span>
                 </h3>
-                <p className="text-zinc-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl">
                   Reserve your room online with instant invoice generation, or call any of our 4 dedicated reception numbers anytime for immediate assistance.
                 </p>
               </div>
@@ -270,10 +247,10 @@ export default async function HomePage() {
                   <a
                     key={p.display}
                     href={p.href}
-                    className="px-3 py-2.5 rounded-xl bg-black/60 hover:bg-red-950/60 border border-red-800/40 text-center transition-colors"
+                    className="px-3 py-2.5 rounded-xl bg-gray-50 hover:bg-red-50 border border-gray-200 hover:border-red-400 text-center transition-colors"
                   >
-                    <span className="block text-[10px] text-zinc-400">{p.label}</span>
-                    <span className="block text-xs font-bold text-white mt-0.5">{p.display}</span>
+                    <span className="block text-[10px] text-gray-500 font-medium">{p.label}</span>
+                    <span className="block text-xs font-black text-black mt-0.5">{p.display}</span>
                   </a>
                 ))}
               </div>
@@ -283,21 +260,21 @@ export default async function HomePage() {
       </section>
 
       {/* 3. FEATURED ROOMS SHOWCASE */}
-      <section className="py-20 bg-[#0b0b0f] border-y border-white/5">
+      <section className="py-20 bg-gray-50 border-y border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
-              <span className="text-xs font-bold text-red-400 uppercase tracking-widest block mb-2">
+              <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
                 Curated Accommodations
               </span>
-              <h2 className="text-3xl sm:text-4xl font-serif font-black text-white">
-                Suite, Deluxe &amp; Super Deluxe Rooms
+              <h2 className="text-3xl sm:text-4xl font-serif font-black text-black">
+                Suite, <span className="text-red-600">Deluxe</span> &amp; Super Deluxe Rooms
               </h2>
             </div>
 
             <Link
               href="/rooms"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-red-400 hover:text-red-300 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-red-600 hover:text-black transition-colors"
             >
               <span>View All Rooms</span>
               <ArrowRight className="w-4 h-4" />
@@ -308,21 +285,20 @@ export default async function HomePage() {
             {featuredRooms.map((room) => (
               <div
                 key={room._id}
-                className="group bg-[#121218] rounded-3xl overflow-hidden border border-white/10 hover:border-red-600/60 shadow-obsidian hover:shadow-luxury transition-all duration-300 flex flex-col"
+                className="group bg-white rounded-3xl overflow-hidden border border-red-100 hover:border-red-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
               >
-                <div className="relative h-64 overflow-hidden bg-zinc-900">
+                <div className="relative h-64 overflow-hidden bg-gray-100">
                   <Image
                     src={room.images?.[0] || '/rooms/room-1.jpg'}
                     alt={`${room.name} - Hotel DJ Palace Puri`}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#121218] via-transparent to-transparent" />
-                  <div className="absolute top-4 left-4 bg-black/75 backdrop-blur-md border border-red-500/40 px-3 py-1 rounded-full text-xs font-bold text-red-300 shadow-sm">
+                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md border border-red-200 px-3 py-1 rounded-full text-xs font-bold text-red-700 shadow-sm">
                     {room.roomType || 'Deluxe Room'}
                   </div>
                   {room.isFeatured && (
-                    <div className="absolute top-4 right-4 bg-gradient-to-r from-red-600 to-rose-700 text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1">
+                    <div className="absolute top-4 right-4 bg-gradient-to-r from-red-600 to-black text-white px-2.5 py-1 rounded-full text-[10px] font-bold shadow-md flex items-center gap-1">
                       <Award className="w-3 h-3" /> Popular
                     </div>
                   )}
@@ -331,15 +307,15 @@ export default async function HomePage() {
                 <div className="p-6 flex-grow flex flex-col justify-between space-y-4">
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="text-xl font-serif font-bold text-white group-hover:text-red-400 transition-colors">
+                      <h3 className="text-xl font-serif font-black text-black group-hover:text-red-600 transition-colors">
                         {room.name}
                       </h3>
-                      <div className="flex items-center gap-1 text-xs font-semibold text-zinc-400">
-                        <Users className="w-3.5 h-3.5 text-red-500" />
+                      <div className="flex items-center gap-1 text-xs font-bold text-gray-700">
+                        <Users className="w-3.5 h-3.5 text-red-600" />
                         <span>Max {room.maxGuests || room.baseGuests || 2}</span>
                       </div>
                     </div>
-                    <p className="text-zinc-400 text-xs line-clamp-2 leading-relaxed">
+                    <p className="text-gray-600 text-xs line-clamp-2 leading-relaxed">
                       {room.description}
                     </p>
                   </div>
@@ -348,7 +324,7 @@ export default async function HomePage() {
                     {(room.amenities || []).slice(0, 3).map((am, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 text-[11px] font-medium border border-white/10"
+                        className="px-2.5 py-1 rounded-md bg-red-50 text-red-800 text-[11px] font-semibold border border-red-100"
                       >
                         {am}
                       </span>
@@ -364,17 +340,17 @@ export default async function HomePage() {
       </section>
 
       {/* 4. WHY CHOOSE HOTEL DJ PALACE */}
-      <section className="py-20 bg-[#070709] text-white relative overflow-hidden">
+      <section className="py-20 bg-white text-black relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <span className="text-xs font-bold text-red-400 uppercase tracking-widest">
+              <span className="text-xs font-bold text-red-600 uppercase tracking-widest">
                 Transparent Direct Booking
               </span>
-              <h2 className="text-3xl sm:text-4xl font-serif font-black leading-tight">
-                Book Directly With <span className="red-gradient-text">Hotel DJ Palace</span>
+              <h2 className="text-3xl sm:text-4xl font-serif font-black text-black leading-tight">
+                Book Directly With <span className="text-red-600">Hotel DJ Palace</span>
               </h2>
-              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
                 Zero middleman fees. Reserve your Suite, Deluxe, or Super Deluxe room directly on our official portal and receive an instant verified booking invoice.
               </p>
 
@@ -387,12 +363,12 @@ export default async function HomePage() {
                   const Icon = item.icon;
                   return (
                     <div key={i} className="flex items-start gap-3">
-                      <div className="w-8 h-8 rounded-full bg-red-600/20 border border-red-500/40 flex items-center justify-center shrink-0 mt-0.5">
-                        <Icon className="w-4 h-4 text-red-400" />
+                      <div className="w-9 h-9 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0 mt-0.5">
+                        <Icon className="w-4 h-4 text-red-600" />
                       </div>
                       <div>
-                        <h4 className="font-bold text-white text-sm">{item.title}</h4>
-                        <p className="text-xs text-zinc-400">{item.desc}</p>
+                        <h4 className="font-bold text-black text-sm">{item.title}</h4>
+                        <p className="text-xs text-gray-600">{item.desc}</p>
                       </div>
                     </div>
                   );
@@ -400,27 +376,27 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="bg-gradient-to-br from-[#14141b] to-[#0b0b0f] border border-red-800/40 rounded-3xl p-8 space-y-6 shadow-obsidian">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="bg-white border-2 border-red-200 rounded-3xl p-8 space-y-6 shadow-xl">
+              <div className="flex items-center justify-between border-b border-red-100 pb-4">
                 <div>
-                  <span className="text-xs text-red-400 font-bold uppercase tracking-wider block">
+                  <span className="text-xs text-red-600 font-bold uppercase tracking-wider block">
                     Official Contact Card
                   </span>
-                  <h4 className="text-xl font-serif font-black text-white">{BRAND.name}</h4>
+                  <h4 className="text-xl font-serif font-black text-black">{BRAND.name}</h4>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-red-600/20 border border-red-500/40 text-red-300 text-xs font-bold">
+                <span className="px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
                   Puri - 752001
                 </span>
               </div>
 
               <div className="space-y-3 text-sm">
-                <div className="flex items-start gap-3 text-zinc-300">
-                  <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-1" />
+                <div className="flex items-start gap-3 text-gray-800 font-medium">
+                  <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-1" />
                   <span>{BRAND.address}</span>
                 </div>
-                <div className="flex items-center gap-3 text-zinc-300">
-                  <Mail className="w-4 h-4 text-red-500 shrink-0" />
-                  <a href={`mailto:${BRAND.email}`} className="hover:text-red-400 transition-colors">
+                <div className="flex items-center gap-3 text-gray-800 font-medium">
+                  <Mail className="w-4 h-4 text-red-600 shrink-0" />
+                  <a href={`mailto:${BRAND.email}`} className="hover:text-red-600 transition-colors">
                     {BRAND.email}
                   </a>
                 </div>
@@ -429,9 +405,9 @@ export default async function HomePage() {
                     <a
                       key={p.display}
                       href={p.href}
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-black/50 border border-white/10 hover:border-red-500/50 text-xs font-bold text-white transition-colors"
+                      className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-gray-50 border border-gray-200 hover:border-red-500 hover:bg-red-50 text-xs font-bold text-black transition-colors"
                     >
-                      <Phone className="w-3.5 h-3.5 text-red-500 shrink-0" />
+                      <Phone className="w-3.5 h-3.5 text-red-600 shrink-0" />
                       <span>{p.display}</span>
                     </a>
                   ))}
@@ -440,7 +416,7 @@ export default async function HomePage() {
 
               <Link
                 href="/rooms"
-                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-950/60 transition-all"
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-gray-900 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
               >
                 <Check className="w-4 h-4" />
                 <span>Check Room Availability</span>
@@ -451,14 +427,14 @@ export default async function HomePage() {
       </section>
 
       {/* 5. GUEST REVIEWS */}
-      <section className="py-20 bg-[#0b0b0f] border-t border-white/5">
+      <section className="py-20 bg-gray-50 border-t border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-bold text-red-400 uppercase tracking-widest block mb-2">
+            <span className="text-xs font-bold text-red-600 uppercase tracking-widest block mb-2">
               Guest Testimonials
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-black text-white">
-              Loved by Guests Across India
+            <h2 className="text-3xl sm:text-4xl font-serif font-black text-black">
+              Loved by <span className="text-red-600">Guests</span> Across India
             </h2>
           </div>
 
@@ -466,24 +442,24 @@ export default async function HomePage() {
             {reviews.map((rev, idx) => (
               <div
                 key={idx}
-                className="obsidian-card p-6 rounded-3xl shadow-obsidian flex flex-col justify-between space-y-4"
+                className="bg-white p-6 rounded-3xl border border-red-100 shadow-md flex flex-col justify-between space-y-4"
               >
                 <div>
-                  <div className="flex text-red-500 mb-3">
+                  <div className="flex text-red-600 mb-3">
                     {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-red-500 text-red-500" />
+                      <Star key={i} className="w-4 h-4 fill-red-600 text-red-600" />
                     ))}
                   </div>
-                  <p className="text-sm text-zinc-300 leading-relaxed italic">
+                  <p className="text-sm text-gray-700 leading-relaxed italic">
                     &ldquo;{rev.text}&rdquo;
                   </p>
                 </div>
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                   <div>
-                    <h4 className="font-bold text-white text-sm">{rev.name}</h4>
-                    <span className="text-[11px] text-zinc-500">{rev.date}</span>
+                    <h4 className="font-bold text-black text-sm">{rev.name}</h4>
+                    <span className="text-[11px] text-gray-500">{rev.date}</span>
                   </div>
-                  <span className="text-[11px] font-bold text-red-400 bg-red-950/60 border border-red-800/40 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 px-2.5 py-0.5 rounded-full">
                     Verified
                   </span>
                 </div>

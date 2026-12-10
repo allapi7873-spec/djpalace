@@ -113,7 +113,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <script
           type="application/ld+json"
@@ -142,7 +142,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#070709] text-zinc-100 antialiased selection:bg-red-600/40 selection:text-white">
+      <body className="min-h-screen flex flex-col bg-white text-gray-950 antialiased selection:bg-red-100 selection:text-red-900">
         <SitePreloader />
         <OneSignalInit />
         <Navbar />

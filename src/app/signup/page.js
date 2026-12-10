@@ -62,13 +62,13 @@ function SignupForm() {
   };
 
   return (
-    <div className="max-w-md w-full obsidian-card rounded-3xl p-8 shadow-obsidian space-y-6 text-zinc-100">
+    <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-red-200 shadow-2xl space-y-6 text-gray-950">
       <div className="text-center">
-        <div className="relative w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#09090C] border border-red-600/60 p-1 overflow-hidden shadow-[0_0_20px_rgba(220,38,38,0.4)]">
+        <div className="relative w-14 h-14 mx-auto mb-3 rounded-2xl bg-white border border-red-200 p-1 overflow-hidden shadow-sm">
           <Image src="/djp-logo.png" alt="Hotel DJ Palace" fill className="object-contain" />
         </div>
-        <h1 className="text-2xl font-serif font-black text-white">Create Account</h1>
-        <p className="text-xs text-zinc-400 mt-1">
+        <h1 className="text-2xl font-serif font-black text-black">Create Account</h1>
+        <p className="text-xs text-gray-600 mt-1">
           {redirect
             ? 'Create an account to confirm your reservation & invoice.'
             : 'Register to track bookings, receive alerts & download invoices.'}
@@ -76,95 +76,95 @@ function SignupForm() {
       </div>
 
       {redirect && (
-        <div className="p-3 rounded-xl bg-red-950/50 border border-red-700/50 text-red-200 text-xs flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs flex items-center gap-2">
+          <ShieldCheck className="w-4 h-4 text-red-600 shrink-0" />
           <span>Registration required to complete your booking.</span>
         </div>
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="p-3.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       <form onSubmit={handleSignup} className="space-y-4">
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1">Full Name *</label>
+          <label className="block text-xs font-bold text-black mb-1">Full Name *</label>
           <div className="relative">
             <input
               type="text"
               placeholder="Rahul Sharma"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full text-xs p-3 pl-9 bg-black/60 border border-white/10 text-white rounded-xl focus:border-red-500 focus:outline-none"
+              className="w-full text-xs p-3 pl-9 bg-gray-50 border border-gray-200 text-black rounded-xl focus:border-red-500 focus:outline-none"
               required
             />
-            <User className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+            <User className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1">Email Address *</label>
+          <label className="block text-xs font-bold text-black mb-1">Email Address *</label>
           <div className="relative">
             <input
               type="email"
               placeholder="rahul@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full text-xs p-3 pl-9 bg-black/60 border border-white/10 text-white rounded-xl focus:border-red-500 focus:outline-none"
+              className="w-full text-xs p-3 pl-9 bg-gray-50 border border-gray-200 text-black rounded-xl focus:border-red-500 focus:outline-none"
               required
             />
-            <Mail className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+            <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1">Phone Number (WhatsApp) *</label>
+          <label className="block text-xs font-bold text-black mb-1">Phone Number (WhatsApp) *</label>
           <div className="relative">
             <input
               type="tel"
               placeholder="+91 7008048190"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="w-full text-xs p-3 pl-9 bg-black/60 border border-white/10 text-white rounded-xl focus:border-red-500 focus:outline-none"
+              className="w-full text-xs p-3 pl-9 bg-gray-50 border border-gray-200 text-black rounded-xl focus:border-red-500 focus:outline-none"
               required
             />
-            <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+            <Phone className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-zinc-300 mb-1">Create Password *</label>
+          <label className="block text-xs font-bold text-black mb-1">Create Password *</label>
           <div className="relative">
             <input
               type="password"
               placeholder="Minimum 6 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full text-xs p-3 pl-9 bg-black/60 border border-white/10 text-white rounded-xl focus:border-red-500 focus:outline-none"
+              className="w-full text-xs p-3 pl-9 bg-gray-50 border border-gray-200 text-black rounded-xl focus:border-red-500 focus:outline-none"
               required
               minLength={6}
             />
-            <Lock className="w-4 h-4 text-zinc-400 absolute left-3 top-3.5" />
+            <Lock className="w-4 h-4 text-gray-400 absolute left-3 top-3.5" />
           </div>
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-xs shadow-lg shadow-red-950/60 flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+          className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-gray-900 text-white font-bold text-xs shadow-lg flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
         >
-          {loading ? <span>Creating Account...</span> : <span>Complete Registration & Continue</span>}
+          {loading ? <span>Creating Account...</span> : <span>Complete Registration &amp; Continue</span>}
         </button>
       </form>
 
-      <div className="pt-4 border-t border-white/10 text-center text-xs text-zinc-400">
+      <div className="pt-4 border-t border-gray-100 text-center text-xs text-gray-600">
         Already have an account?{' '}
         <Link
           href={redirect ? `/login?redirect=${encodeURIComponent(redirect)}` : '/login'}
-          className="font-bold text-red-400 hover:underline"
+          className="font-bold text-red-600 hover:underline"
         >
           Log In
         </Link>
@@ -175,8 +175,8 @@ function SignupForm() {
 
 export default function SignupPage() {
   return (
-    <div className="min-h-screen bg-[#070709] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 pb-28">
-      <Suspense fallback={<div className="text-xs text-zinc-400">Loading Registration...</div>}>
+    <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 pb-28">
+      <Suspense fallback={<div className="text-xs text-gray-500">Loading Registration...</div>}>
         <SignupForm />
       </Suspense>
     </div>

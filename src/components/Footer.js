@@ -13,47 +13,45 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-[#050507] text-zinc-300 pt-12 md:pt-16 pb-24 md:pb-12 border-t-2 border-red-700/80 relative overflow-hidden">
-      <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[500px] h-[160px] bg-red-600/10 blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <footer className="bg-gray-50 text-gray-800 pt-12 md:pt-16 pb-24 md:pb-12 border-t-4 border-red-600">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
           {/* Col 1: Hotel Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative w-13 h-13 w-12 h-12 rounded-xl bg-[#09090C] border border-red-600/60 p-0.5 shadow-[0_0_20px_rgba(220,38,38,0.35)] overflow-hidden shrink-0">
+              <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white p-0.5 border border-red-200 shadow-xs shrink-0">
                 <Image
                   src="/djp-logo.png"
                   alt="Hotel DJ Palace Logo"
                   fill
-                  className="object-contain p-0.5"
+                  className="object-contain"
                 />
               </div>
               <div>
-                <h3 className="text-xl font-serif font-black text-white tracking-wider">
-                  HOTEL DJ PALACE
+                <h3 className="text-xl font-serif font-black text-black tracking-wide">
+                  HOTEL <span className="text-red-600">DJ PALACE</span>
                 </h3>
-                <p className="text-[11px] text-red-400 font-bold tracking-widest uppercase">
+                <p className="text-[11px] text-red-700 font-bold tracking-widest uppercase">
                   Puri • Odisha 752001
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-zinc-400 leading-relaxed">
+            <p className="text-sm text-gray-600 leading-relaxed">
               Experience ultra-premium hospitality at {BRAND.name}, located at {BRAND.address}. Offering Suite Rooms, Deluxe Rooms &amp; Super Deluxe Rooms with 24x7 Free WiFi.
             </p>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-red-800/40">
-                <div className="flex text-red-500">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-red-200 shadow-2xs">
+                <div className="flex text-red-600">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-red-500 text-red-500" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-red-600 text-red-600" />
                   ))}
                 </div>
-                <span className="text-xs font-semibold text-white">4.9 / 5.0</span>
+                <span className="text-xs font-bold text-black">4.9 / 5.0</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/50 border border-red-700/40 text-xs font-semibold text-red-200">
-                <Wifi className="w-3.5 h-3.5 text-red-400" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-xs font-bold text-red-700">
+                <Wifi className="w-3.5 h-3.5 text-red-600" />
                 <span>24x7 Free WiFi</span>
               </div>
             </div>
@@ -61,37 +59,37 @@ export default function Footer() {
 
           {/* Col 2: Quick Links */}
           <div className="hidden md:block">
-            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-widest font-serif border-b border-red-900/40 pb-2">
+            <h4 className="text-sm font-black text-black mb-4 uppercase tracking-widest font-serif border-b border-red-200 pb-2">
               Explore
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-gray-700">
               <li>
-                <Link href="/" className="hover:text-red-400 transition-colors">
+                <Link href="/" className="hover:text-red-600 font-medium transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/rooms" className="hover:text-red-400 transition-colors">
+                <Link href="/rooms" className="hover:text-red-600 font-medium transition-colors">
                   Suite, Deluxe &amp; Super Deluxe
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-red-400 transition-colors">
+                <Link href="/gallery" className="hover:text-red-600 font-medium transition-colors">
                   Photo Gallery
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-red-400 transition-colors">
+                <Link href="/about" className="hover:text-red-600 font-medium transition-colors">
                   About Hotel DJ Palace
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-red-400 transition-colors">
+                <Link href="/contact" className="hover:text-red-600 font-medium transition-colors">
                   Contact &amp; Directions
                 </Link>
               </li>
               <li>
-                <Link href="/dashboard" className="hover:text-red-400 transition-colors text-red-400 font-semibold">
+                <Link href="/dashboard" className="hover:text-red-700 text-red-600 font-bold transition-colors">
                   My Bookings &amp; Invoices
                 </Link>
               </li>
@@ -100,27 +98,27 @@ export default function Footer() {
 
           {/* Col 3: Policies & Trust */}
           <div className="hidden md:block">
-            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-widest font-serif border-b border-red-900/40 pb-2">
+            <h4 className="text-sm font-black text-black mb-4 uppercase tracking-widest font-serif border-b border-red-200 pb-2">
               Guest Policies
             </h4>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="space-y-2.5 text-sm text-gray-700">
               <li>
-                <Link href="/terms" className="hover:text-red-400 transition-colors">
+                <Link href="/terms" className="hover:text-red-600 font-medium transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-red-400 transition-colors">
+                <Link href="/privacy-policy" className="hover:text-red-600 font-medium transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/refund-policy" className="hover:text-red-400 transition-colors">
+                <Link href="/refund-policy" className="hover:text-red-600 font-medium transition-colors">
                   Refund &amp; Cancellation Policy
                 </Link>
               </li>
               <li>
-                <Link href="/house-rules" className="hover:text-red-400 transition-colors">
+                <Link href="/house-rules" className="hover:text-red-600 font-medium transition-colors">
                   House Rules &amp; Check-in Guide
                 </Link>
               </li>
@@ -139,7 +137,7 @@ export default function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="flex-1 py-1.5 text-center rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-semibold text-zinc-300 hover:text-white hover:border-red-600 transition-colors"
+                  className="flex-1 py-1.5 text-center rounded-lg bg-white border border-red-200 text-[11px] font-bold text-black hover:text-red-600 hover:border-red-500 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -149,13 +147,13 @@ export default function Footer() {
 
           {/* Col 4: All Visiting Card Contact Details */}
           <div className="space-y-4">
-            <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-widest font-serif border-b border-red-900/40 pb-2">
+            <h4 className="text-sm font-black text-black mb-4 uppercase tracking-widest font-serif border-b border-red-200 pb-2">
               Reach Us
             </h4>
-            <div className="space-y-2.5 text-sm text-zinc-300">
+            <div className="space-y-2.5 text-sm text-gray-700">
               <p className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-red-500 shrink-0 mt-1" />
-                <span className="text-xs sm:text-sm leading-relaxed">
+                <MapPin className="w-4 h-4 text-red-600 shrink-0 mt-1" />
+                <span className="text-xs sm:text-sm leading-relaxed font-medium text-gray-900">
                   {BRAND.name}, {BRAND.address}
                 </span>
               </p>
@@ -163,8 +161,8 @@ export default function Footer() {
               <div className="space-y-1.5 pt-1">
                 {BRAND.phones.map((p) => (
                   <p key={p.display} className="flex items-center gap-2.5">
-                    <Phone className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                    <a href={p.href} className="hover:text-red-400 font-semibold text-xs sm:text-sm transition-colors">
+                    <Phone className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                    <a href={p.href} className="hover:text-red-600 text-black font-bold text-xs sm:text-sm transition-colors">
                       {p.display}
                     </a>
                   </p>
@@ -172,8 +170,8 @@ export default function Footer() {
               </div>
 
               <p className="flex items-center gap-2.5 pt-1">
-                <Mail className="w-4 h-4 text-red-500 shrink-0" />
-                <a href={`mailto:${BRAND.email}`} className="hover:text-red-400 text-xs sm:text-sm transition-colors">
+                <Mail className="w-4 h-4 text-red-600 shrink-0" />
+                <a href={`mailto:${BRAND.email}`} className="hover:text-red-600 text-gray-800 font-medium text-xs sm:text-sm transition-colors">
                   {BRAND.email}
                 </a>
               </p>
@@ -184,7 +182,7 @@ export default function Footer() {
                 href={BRAND.mapQueryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-xs transition-all shadow-lg shadow-red-950/60"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-black hover:from-red-700 hover:to-gray-900 text-white font-bold text-xs transition-all shadow-md"
               >
                 <span>Open Location on Google Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -193,10 +191,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-zinc-800/80 text-center text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} {BRAND.name}, Puri. All Rights Reserved.</p>
-          <div className="flex items-center gap-2 text-zinc-400">
-            <ShieldCheck className="w-4 h-4 text-red-500" />
+        <div className="mt-12 pt-8 border-t border-gray-200 text-center text-xs text-gray-600 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-medium text-black">© {new Date().getFullYear()} {BRAND.name}, Puri. All Rights Reserved.</p>
+          <div className="flex items-center gap-2 text-gray-700 font-medium">
+            <ShieldCheck className="w-4 h-4 text-red-600" />
             <span>100% Verified Direct Reservations &amp; Official Invoices</span>
           </div>
         </div>

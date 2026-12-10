@@ -122,7 +122,7 @@ export default function GalleryPage() {
   };
 
   return (
-    <div className="bg-[#070709] text-zinc-100 min-h-screen py-10 pb-28">
+    <div className="bg-white text-gray-950 min-h-screen py-10 pb-28">
       {/* Google SEO Structured Schema */}
       <script
         type="application/ld+json"
@@ -132,14 +132,14 @@ export default function GalleryPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-950/60 border border-red-700/50 text-red-300 text-xs font-bold">
-            <Camera className="w-4 h-4 text-red-400" />
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold">
+            <Camera className="w-4 h-4 text-red-600" />
             <span>Official Photo Gallery & Visual Tour</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-serif font-black text-white tracking-tight">
-            Glimpse of <span className="red-gradient-text">Hotel DJ Palace</span>
+          <h1 className="text-3xl sm:text-5xl font-serif font-black text-black tracking-tight">
+            Glimpse of <span className="text-red-600">Hotel DJ Palace</span>
           </h1>
-          <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
+          <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
             Explore our Suite Rooms, Super Deluxe Rooms, Deluxe Rooms, and modern attached washrooms at Light House Baliapanda Road, Puri - 752001.
           </p>
         </div>
@@ -152,8 +152,8 @@ export default function GalleryPage() {
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-red-600 text-white shadow-md shadow-red-950/50 scale-102'
-                  : 'bg-zinc-900 text-zinc-300 border border-white/10 hover:bg-zinc-800 hover:text-white'
+                  ? 'bg-red-600 text-white shadow-md scale-102'
+                  : 'bg-gray-100 text-black border border-gray-200 hover:bg-red-50 hover:text-red-700'
               }`}
             >
               {cat}
@@ -188,7 +188,7 @@ export default function GalleryPage() {
                 <div
                   key={item._id || idx}
                   onClick={() => openLightbox(idx)}
-                  className={`break-inside-avoid group relative ${aspectClass} rounded-2xl sm:rounded-3xl overflow-hidden shadow-obsidian hover:shadow-luxury border border-red-900/40 bg-zinc-950 cursor-pointer transition-all duration-300 transform active:scale-98`}
+                  className={`break-inside-avoid group relative ${aspectClass} rounded-2xl sm:rounded-3xl overflow-hidden shadow-xs hover:shadow-2xl border border-red-200 bg-gray-100 cursor-pointer transition-all duration-300 transform active:scale-98`}
                 >
                   <Image
                     src={item.url}
@@ -321,8 +321,8 @@ export default function GalleryPage() {
         )}
 
         {/* Bottom Booking CTA */}
-        <div className="bg-gradient-to-r from-red-900 via-red-700 to-rose-900 rounded-3xl p-8 sm:p-12 text-white text-center space-y-4 shadow-luxury-lg border border-red-500/30">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 border border-red-400/30 text-red-200 text-xs font-bold">
+        <div className="bg-gradient-to-r from-red-600 via-red-700 to-black rounded-3xl p-8 sm:p-12 text-white text-center space-y-4 shadow-xl">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" /> Best Rates Guaranteed
           </div>
           <h2 className="text-2xl sm:text-4xl font-serif font-black">
@@ -334,11 +334,11 @@ export default function GalleryPage() {
           <div className="pt-2">
             <Link
               href="/rooms"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-[#070709] hover:bg-black border border-red-500/40 text-white font-bold text-xs sm:text-sm shadow-xl transition-transform active:scale-95"
+              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white hover:bg-red-50 text-black font-bold text-xs sm:text-sm shadow-xl transition-transform active:scale-95"
             >
-              <Calendar className="w-4 h-4 text-red-400" />
+              <Calendar className="w-4 h-4 text-red-600" />
               <span>Book Your Luxury Stay</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 text-red-600" />
             </Link>
           </div>
         </div>

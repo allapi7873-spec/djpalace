@@ -260,7 +260,7 @@ export default function CheckoutPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-50">
         <div className="flex flex-col items-center gap-2">
-          <div className="animate-spin rounded-full h-9 w-9 border-t-2 border-b-2 border-amber-600"></div>
+          <div className="animate-spin rounded-full h-9 w-9 border-t-2 border-b-2 border-red-600"></div>
           <span className="text-xs font-semibold text-slate-500">Loading Checkout...</span>
         </div>
       </div>
@@ -279,7 +279,7 @@ export default function CheckoutPage() {
           <div className="flex items-center gap-2">
             <Link
               href="/rooms"
-              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-amber-500 text-slate-950 font-black flex items-center justify-center text-xs shadow-sm hover:bg-amber-400 transition-colors"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-red-500 text-slate-950 font-black flex items-center justify-center text-xs shadow-sm hover:bg-red-400 transition-colors"
             >
               RS
             </Link>
@@ -290,7 +290,7 @@ export default function CheckoutPage() {
               <p className="text-[10px] sm:text-xs text-slate-500 flex items-center gap-1">
                 <span>Direct UPI Verification</span>
                 <span>•</span>
-                <span className="text-amber-700 font-semibold">100m to Jagannath Mandir, Puri</span>
+                <span className="text-red-700 font-semibold">100m to Jagannath Mandir, Puri</span>
               </p>
             </div>
           </div>
@@ -313,10 +313,10 @@ export default function CheckoutPage() {
         {/* ============================================================== */}
         <div className="md:hidden space-y-2.5">
           {/* Card 1: All-In-One Compact Summary */}
-          <div className="bg-white rounded-2xl p-3 border border-amber-300/80 shadow-sm">
+          <div className="bg-white rounded-2xl p-3 border border-red-300/80 shadow-sm">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <span className="text-[9px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md inline-block mb-0.5">
+                <span className="text-[9px] font-bold uppercase tracking-wider text-red-700 bg-red-50 px-2 py-0.5 rounded-md inline-block mb-0.5">
                   {bookingData.paymentType === 'advance' ? 'Token Advance Booking' : 'Full Online Payment'}
                 </span>
                 <h2 className="text-sm font-black text-slate-900 truncate">
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
               </div>
               <div className="text-right shrink-0">
                 <span className="text-[9px] text-slate-400 block font-medium">Payable Now</span>
-                <span className="text-xl font-black text-amber-600 leading-none">
+                <span className="text-xl font-black text-red-600 leading-none">
                   ₹{bookingData.payableAmount}
                 </span>
               </div>
@@ -339,7 +339,7 @@ export default function CheckoutPage() {
               <button
                 type="button"
                 onClick={() => setShowFareDetails(!showFareDetails)}
-                className="text-[11px] font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 active:scale-95 cursor-pointer"
+                className="text-[11px] font-bold text-red-700 hover:text-red-800 flex items-center gap-1 active:scale-95 cursor-pointer"
               >
                 <span>{showFareDetails ? 'Hide Fare Details' : 'View Fare Breakdown'}</span>
                 {showFareDetails ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -364,7 +364,7 @@ export default function CheckoutPage() {
                   <span>Total Bill:</span>
                   <span className="font-bold text-slate-900">₹{bookingData.totalAmount}</span>
                 </div>
-                <div className="flex justify-between text-amber-700 font-bold">
+                <div className="flex justify-between text-red-700 font-bold">
                   <span>Paid as Advance:</span>
                   <span>₹{bookingData.payableAmount}</span>
                 </div>
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
                 <button
                   type="button"
                   onClick={handleCopyUpi}
-                  className="shrink-0 px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                  className="shrink-0 px-2 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-900 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   {upiCopied ? (
                     <>
@@ -420,14 +420,14 @@ export default function CheckoutPage() {
                 onClick={() => setShowMobileQr(!showMobileQr)}
                 className="shrink-0 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-bold flex items-center gap-1 transition-colors cursor-pointer border border-slate-200"
               >
-                <QrCode className="w-3.5 h-3.5 text-amber-600" />
+                <QrCode className="w-3.5 h-3.5 text-red-600" />
                 <span>{showMobileQr ? 'Hide' : 'QR Code'}</span>
               </button>
             </div>
 
             {/* Optional QR Code view for 2nd phone scanning */}
             {showMobileQr && (
-              <div className="p-3 bg-slate-50 border border-dashed border-amber-300 rounded-xl text-center">
+              <div className="p-3 bg-slate-50 border border-dashed border-red-300 rounded-xl text-center">
                 {qrDataUrl && (
                   <img
                     src={qrDataUrl}
@@ -445,11 +445,11 @@ export default function CheckoutPage() {
           {/* Card 3: Step 2 UTR Input & Submit Form (Visible Immediately!) */}
           <form
             onSubmit={handleSubmitBooking}
-            className="bg-gradient-to-b from-white to-amber-50/40 rounded-2xl p-3.5 border-2 border-amber-500 shadow-md space-y-2.5"
+            className="bg-gradient-to-b from-white to-red-50/40 rounded-2xl p-3.5 border-2 border-red-500 shadow-md space-y-2.5"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] flex items-center justify-center">
+                <span className="w-5 h-5 rounded-full bg-red-500 text-slate-950 font-black text-[10px] flex items-center justify-center">
                   2
                 </span>
                 <label className="text-xs font-black text-slate-900">
@@ -458,7 +458,7 @@ export default function CheckoutPage() {
               </div>
               <span
                 className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
-                  isUtrValid ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'
+                  isUtrValid ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                 }`}
               >
                 {isUtrValid ? '✓ Valid' : 'Required'}
@@ -467,7 +467,7 @@ export default function CheckoutPage() {
 
             <div className="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
               <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 shrink-0">
-                <Phone className="w-3.5 h-3.5 text-amber-600" />
+                <Phone className="w-3.5 h-3.5 text-red-600" />
                 <span>WhatsApp No:</span>
               </div>
               <input
@@ -488,7 +488,7 @@ export default function CheckoutPage() {
               className={`w-full text-xs font-mono p-2.5 bg-white border-2 rounded-xl focus:outline-none tracking-wider uppercase font-semibold transition-all ${
                 isUtrValid
                   ? 'border-green-500 focus:border-green-600 bg-green-50/20'
-                  : 'border-amber-400 focus:border-amber-600'
+                  : 'border-red-400 focus:border-red-600'
               }`}
               required
             />
@@ -498,7 +498,7 @@ export default function CheckoutPage() {
               disabled={isSubmitting || !isUtrValid}
               className={`w-full py-3 rounded-xl text-white font-extrabold text-xs shadow-md flex items-center justify-center gap-2 transition-all ${
                 isUtrValid && !isSubmitting
-                  ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700 hover:from-amber-700 hover:to-yellow-700 active:scale-95 cursor-pointer shadow-amber-500/20'
+                  ? 'bg-gradient-to-r from-red-600 via-red-600 to-red-700 hover:from-red-700 hover:to-red-700 active:scale-95 cursor-pointer shadow-red-500/20'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed shadow-none'
               }`}
             >
@@ -524,9 +524,9 @@ export default function CheckoutPage() {
         {/* ============================================================== */}
         <div className="hidden md:grid md:grid-cols-12 gap-5 items-start">
           {/* Left Column: QR Code & Payment Options (5 cols) */}
-          <div className="md:col-span-5 bg-white rounded-3xl p-5 border border-amber-200/90 shadow-lg text-center space-y-4">
+          <div className="md:col-span-5 bg-white rounded-3xl p-5 border border-red-200/90 shadow-lg text-center space-y-4">
             {/* Amount Banner */}
-            <div className="bg-gradient-to-r from-amber-500 to-yellow-500 p-3.5 rounded-2xl text-white shadow-md">
+            <div className="bg-gradient-to-r from-red-600 to-black p-3.5 rounded-2xl text-white shadow-md">
               <span className="text-[10px] uppercase tracking-widest font-semibold opacity-90 block">
                 Total Payable Now
               </span>
@@ -542,7 +542,7 @@ export default function CheckoutPage() {
 
             {/* QR Code */}
             <div className="flex flex-col items-center justify-center">
-              <div className="p-2.5 bg-white border-2 border-dashed border-amber-300 rounded-2xl shadow-inner inline-block">
+              <div className="p-2.5 bg-white border-2 border-dashed border-red-300 rounded-2xl shadow-inner inline-block">
                 {qrDataUrl ? (
                   <img
                     src={qrDataUrl}
@@ -569,14 +569,14 @@ export default function CheckoutPage() {
                 <span className="text-xs font-mono font-bold text-gray-800 truncate block">
                   {upiSettings.upiId}
                 </span>
-                <span className="text-[9px] text-amber-700 block truncate">
+                <span className="text-[9px] text-red-700 block truncate">
                   Payee: {upiSettings.upiPayeeName}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleCopyUpi}
-                className="shrink-0 px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-800 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                className="shrink-0 px-2.5 py-1 rounded-lg bg-red-100 hover:bg-red-200 text-red-800 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
               >
                 {upiCopied ? (
                   <>
@@ -605,7 +605,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-2 text-xs text-gray-600">
-                <div className="col-span-2 flex justify-between bg-amber-50/60 p-2 rounded-xl">
+                <div className="col-span-2 flex justify-between bg-red-50/60 p-2 rounded-xl">
                   <span className="font-medium text-slate-700">Room:</span>
                   <span className="font-black text-slate-900">{bookingData.roomName}</span>
                 </div>
@@ -641,8 +641,8 @@ export default function CheckoutPage() {
                   <span className="text-sm font-black text-slate-900">₹{bookingData.totalAmount}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-amber-800 block text-[10px] font-bold">Payable Advance:</span>
-                  <span className="text-sm font-black text-amber-600">₹{bookingData.payableAmount}</span>
+                  <span className="text-red-800 block text-[10px] font-bold">Payable Advance:</span>
+                  <span className="text-sm font-black text-red-600">₹{bookingData.payableAmount}</span>
                 </div>
                 {bookingData.balanceDue > 0 && (
                   <div className="text-right">
@@ -654,11 +654,11 @@ export default function CheckoutPage() {
             </div>
 
             {/* Step 2 Form */}
-            <div className="bg-white rounded-3xl p-5 border-2 border-amber-500 shadow-xl space-y-3.5">
+            <div className="bg-white rounded-3xl p-5 border-2 border-red-500 shadow-xl space-y-3.5">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-black text-gray-900 flex items-center gap-1.5">
-                    <span className="w-5 h-5 rounded-full bg-amber-500 text-slate-950 font-black text-xs flex items-center justify-center">
+                    <span className="w-5 h-5 rounded-full bg-red-500 text-slate-950 font-black text-xs flex items-center justify-center">
                       2
                     </span>
                     Enter UPI Transaction ID / UTR
@@ -671,7 +671,7 @@ export default function CheckoutPage() {
                   className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
                     isUtrValid
                       ? 'bg-green-100 text-green-800'
-                      : 'bg-amber-100 text-amber-800'
+                      : 'bg-red-100 text-red-800'
                   }`}
                 >
                   {isUtrValid ? '✓ Valid' : 'Required'}
@@ -689,10 +689,10 @@ export default function CheckoutPage() {
                       placeholder="10-digit WhatsApp / Mobile Number"
                       value={guestPhone}
                       onChange={(e) => setGuestPhone(e.target.value)}
-                      className="w-full text-xs font-mono p-2.5 pl-9 bg-slate-50 border border-slate-200 rounded-xl focus:border-amber-500 focus:outline-none font-bold text-slate-900"
+                      className="w-full text-xs font-mono p-2.5 pl-9 bg-slate-50 border border-slate-200 rounded-xl focus:border-red-500 focus:outline-none font-bold text-slate-900"
                       required
                     />
-                    <Phone className="w-3.5 h-3.5 text-amber-600 absolute left-3 top-3" />
+                    <Phone className="w-3.5 h-3.5 text-red-600 absolute left-3 top-3" />
                   </div>
                 </div>
 
@@ -704,7 +704,7 @@ export default function CheckoutPage() {
                   className={`w-full text-sm font-mono p-3 bg-slate-50 border-2 rounded-xl focus:outline-none tracking-wider uppercase font-semibold transition-all ${
                     isUtrValid
                       ? 'border-green-500 focus:border-green-600 bg-green-50/20'
-                      : 'border-amber-400 focus:border-amber-600'
+                      : 'border-red-400 focus:border-red-600'
                   }`}
                   required
                 />
@@ -720,7 +720,7 @@ export default function CheckoutPage() {
                     </p>
                     <Link
                       href="/rooms"
-                      className="inline-block mt-1 text-xs font-bold text-amber-700 underline"
+                      className="inline-block mt-1 text-xs font-bold text-red-700 underline"
                     >
                       ← Back to Rooms &amp; Select Different Dates
                     </Link>
@@ -732,7 +732,7 @@ export default function CheckoutPage() {
                   disabled={isSubmitting || !isUtrValid || datesConflict.length > 0}
                   className={`w-full py-3.5 rounded-xl text-white font-extrabold text-sm shadow-xl flex items-center justify-center gap-2 transition-all ${
                     isUtrValid && !isSubmitting && datesConflict.length === 0
-                      ? 'bg-gradient-to-r from-amber-600 via-yellow-600 to-amber-700 hover:from-amber-700 hover:to-yellow-700 shadow-amber-500/30 cursor-pointer active:scale-95'
+                      ? 'bg-gradient-to-r from-red-600 via-red-600 to-red-700 hover:from-red-700 hover:to-red-700 shadow-red-500/30 cursor-pointer active:scale-95'
                       : 'bg-gray-300 text-gray-500 cursor-not-allowed shadow-none'
                   }`}
                 >
