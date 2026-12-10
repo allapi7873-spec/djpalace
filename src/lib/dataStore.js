@@ -549,8 +549,9 @@ export async function updateRoom(id, data) {
   const maxGuestsNum = Number(data.maxGuests) || 0;
   const extraPriceNum = maxGuestsNum > baseGuestsNum ? Number(data.extraGuestPrice) || 0 : 0;
 
+  const { _id, __v, createdAt, updatedAt, ...cleanInput } = data || {};
   const sanitizedData = {
-    ...data,
+    ...cleanInput,
     isAC,
     hasTV,
     baseGuests: baseGuestsNum,
@@ -567,7 +568,7 @@ export async function updateRoom(id, data) {
     let room = null;
     const isValidObjectId = typeof id === 'string' && mongoose.Types.ObjectId.isValid(id) && id.length === 24;
     if (isValidObjectId) {
-      room = await Room.findByIdAndUpdate(id, sanitizedData, { new: true });
+      room = await Room.findByIdAndUpdate(id, { $set: sanitizedData }, { new: true });
     }
     if (!room) {
       const orConditions = [
@@ -580,14 +581,14 @@ export async function updateRoom(id, data) {
       }
       room = await Room.findOneAndUpdate(
         { $or: orConditions },
-        sanitizedData,
+        { $set: sanitizedData },
         { new: true, upsert: false }
       );
     }
     if (!room && data.name) {
       room = await Room.findOneAndUpdate(
         { name: new RegExp('^' + data.name + '$', 'i') },
-        sanitizedData,
+        { $set: sanitizedData },
         { new: true, upsert: false }
       );
     }

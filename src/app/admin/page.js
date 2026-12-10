@@ -185,6 +185,7 @@ export default function AdminDashboardPage() {
   const [priceEnd, setPriceEnd] = useState('');
   const [customFullInput, setCustomFullInput] = useState('');
   const [customAdvInput, setCustomAdvInput] = useState('');
+  const [priceInputDirty, setPriceInputDirty] = useState(false);
 
   const fileInputRef = useRef(null);
   const [isCompressingImages, setIsCompressingImages] = useState(false);
@@ -914,6 +915,7 @@ export default function AdminDashboardPage() {
     const todayPricing = getRoomPriceForDate(room, now.dateStr);
     setCustomFullInput(String(todayPricing.fullPrice || room.fullPrice || ''));
     setCustomAdvInput(String(todayPricing.advancePrice || room.advancePrice || ''));
+    setPriceInputDirty(false);
     setShowCalendarModal(true);
   };
 
@@ -934,6 +936,7 @@ export default function AdminDashboardPage() {
     const effective = getRoomPriceForDate(previewRoom, dateStr);
     setCustomFullInput(String(effective.fullPrice));
     setCustomAdvInput(String(effective.advancePrice));
+    setPriceInputDirty(false);
   };
 
   const handleApplyDatePrice = () => {
@@ -977,6 +980,7 @@ export default function AdminDashboardPage() {
       });
       return next;
     });
+    setPriceInputDirty(false);
     notify(`✓ Custom price ₹${fp} (Adv ₹${ap}) set for ${datesToSet.length} date(s)!`);
   };
 
@@ -1009,6 +1013,7 @@ export default function AdminDashboardPage() {
       setCustomFullInput(String(selectedRoomForCalendar.fullPrice || ''));
       setCustomAdvInput(String(selectedRoomForCalendar.advancePrice || ''));
     }
+    setPriceInputDirty(false);
     notify(`↺ Reset ${targets.length} date(s) back to Original Room Price!`);
   };
 
@@ -1049,12 +1054,34 @@ export default function AdminDashboardPage() {
     if (!selectedRoomForCalendar) return;
     setIsSavingCalendar(true);
     try {
-      const cleanDatePrices = sanitizeDatePrices(calendarDatePrices);
+      let workingDatePrices = { ...calendarDatePrices };
+      if (calendarMode === 'price' && priceInputDirty && priceStart) {
+        const endD = priceEnd || priceStart;
+        const fp = Number(customFullInput);
+        const ap =
+          customAdvInput === ''
+            ? Number(selectedRoomForCalendar?.advancePrice || Math.round(fp * 0.2))
+            : Number(customAdvInput);
+        if (!isNaN(fp) && fp > 0 && !isNaN(ap) && ap >= 0 && priceStart <= endD) {
+          let cur = priceStart;
+          let guard = 0;
+          while (cur && cur <= endD && guard < 365) {
+            workingDatePrices[cur] = { fullPrice: fp, advancePrice: ap };
+            cur = addDaysToDateStr(cur, 1);
+            guard += 1;
+          }
+          setCalendarDatePrices(workingDatePrices);
+          setPriceInputDirty(false);
+        }
+      }
+
+      const cleanDatePrices = sanitizeDatePrices(workingDatePrices);
+      const { _id, __v, createdAt, updatedAt, ...cleanRoomFields } = selectedRoomForCalendar;
       const res = await adminFetch(`/api/rooms/${selectedRoomForCalendar._id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          ...selectedRoomForCalendar,
+          ...cleanRoomFields,
           bookedDates: calendarBookedDates,
           datePrices: cleanDatePrices,
         }),
@@ -3439,7 +3466,10 @@ export default function AdminDashboardPage() {
                             min="1"
                             placeholder={String(selectedRoomForCalendar.fullPrice)}
                             value={customFullInput}
-                            onChange={(e) => setCustomFullInput(e.target.value)}
+                            onChange={(e) => {
+                              setCustomFullInput(e.target.value);
+                              setPriceInputDirty(true);
+                            }}
                             className="w-full text-xs p-2 rounded-xl border border-red-400 bg-white font-black text-slate-900 focus:ring-2 focus:ring-red-500"
                           />
                         </div>
@@ -3450,7 +3480,10 @@ export default function AdminDashboardPage() {
                             min="0"
                             placeholder={String(selectedRoomForCalendar.advancePrice)}
                             value={customAdvInput}
-                            onChange={(e) => setCustomAdvInput(e.target.value)}
+                            onChange={(e) => {
+                              setCustomAdvInput(e.target.value);
+                              setPriceInputDirty(true);
+                            }}
                             className="w-full text-xs p-2 rounded-xl border border-red-400 bg-white font-black text-red-800 focus:ring-2 focus:ring-red-500"
                           />
                         </div>
@@ -3460,7 +3493,7 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={handleApplyDatePrice}
-                          className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-red-500 hover:bg-red-600 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer"
+                          className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-xs active:scale-95 transition-all cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>Apply Price to Date(s)</span>
